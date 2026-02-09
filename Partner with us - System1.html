@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)file:///Users/michael.sugarman/Downloads/system1-partner.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner with us - System1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0a1628;color:white;overflow-x:hidden;}
+a{text-decoration:none;transition:all 0.3s;}
+
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:998;padding:18px 40px;display:flex;align-items:center;background:linear-gradient(180deg,rgba(10,22,40,0.95) 0%,rgba(10,22,40,0) 100%);transition:background 0.3s;}
+.top-bar.scrolled{background:rgba(10,22,40,0.97);backdrop-filter:blur(20px);box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+.top-bar-logo{display:flex;align-items:center;}
+.top-bar-logo img{height:32px;width:auto;}
+
+.hamburger{position:fixed;top:18px;right:24px;z-index:1001;cursor:pointer;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s;}
+.hamburger:hover{background:rgba(255,255,255,0.2);}
+.hamburger-lines{display:flex;flex-direction:column;gap:5px;}
+.hamburger-line{width:24px;height:2px;background:white;border-radius:2px;transition:all 0.3s;}
+.hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.active .hamburger-line:nth-child(2){opacity:0;}
+.hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);z-index:999;opacity:0;visibility:hidden;transition:all 0.4s;}
+.nav-overlay.active{opacity:1;visibility:visible;}
+.nav-menu{position:fixed;top:0;right:-420px;width:420px;height:100vh;background:rgba(10,22,40,0.95);backdrop-filter:blur(30px);z-index:1000;padding:90px 50px 50px;transition:right 0.5s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,255,255,0.1);overflow-y:auto;}
+.nav-menu.active{right:0;}
+.nav-menu ul{list-style:none;}
+.nav-menu li{margin-bottom:8px;opacity:0;transform:translateX(40px);transition:all 0.4s;}
+.nav-menu.active li{opacity:1;transform:translateX(0);}
+.nav-menu.active li:nth-child(1){transition-delay:0.08s;}.nav-menu.active li:nth-child(2){transition-delay:0.1s;}.nav-menu.active li:nth-child(3){transition-delay:0.12s;}.nav-menu.active li:nth-child(4){transition-delay:0.14s;}.nav-menu.active li:nth-child(5){transition-delay:0.16s;}.nav-menu.active li:nth-child(6){transition-delay:0.18s;}.nav-menu.active li:nth-child(7){transition-delay:0.2s;}.nav-menu.active li:nth-child(8){transition-delay:0.22s;}.nav-menu.active li:nth-child(9){transition-delay:0.24s;}.nav-menu.active li:nth-child(10){transition-delay:0.26s;}.nav-menu.active li:nth-child(11){transition-delay:0.28s;}.nav-menu.active li:nth-child(12){transition-delay:0.3s;}.nav-menu.active li:nth-child(13){transition-delay:0.32s;}.nav-menu.active li:nth-child(14){transition-delay:0.34s;}.nav-menu.active li:nth-child(15){transition-delay:0.36s;}
+.nav-section-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(74,175,225,0.5);padding:16px 0 8px;border-top:1px solid rgba(255,255,255,0.06);margin-top:8px;}
+.nav-menu li:first-child .nav-section-label{border-top:none;margin-top:0;padding-top:0;}
+.nav-menu a{color:rgba(255,255,255,0.7);font-size:1.25rem;font-weight:500;transition:all 0.3s;display:inline-block;padding:4px 0;}
+.nav-menu a:hover{color:#4AAFE1;transform:translateX(8px);}
+.nav-menu a.active-link{color:#4AAFE1;}
+
+.glow-title{font-weight:800;position:relative;display:inline-block;}
+.glow-title .glow-text{position:relative;z-index:2;background:linear-gradient(135deg,#fff 0%,#4AAFE1 50%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease-in-out infinite;}
+@keyframes shimmer{0%{background-position:0% center;}50%{background-position:100% center;}100%{background-position:0% center;}}
+.glow-title::after{content:attr(data-text);position:absolute;top:0;left:0;z-index:1;font-weight:800;color:#4AAFE1;filter:blur(18px);opacity:0.4;animation:glowPulse 3s ease-in-out infinite;pointer-events:none;}
+@keyframes glowPulse{0%,100%{opacity:0.25;filter:blur(18px);}50%{opacity:0.55;filter:blur(24px);}}
+.glow-dark .glow-text{background:linear-gradient(135deg,#0a1628 0%,#4AAFE1 50%,#0a1628 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.glow-dark::after{color:#4AAFE1;opacity:0.3;}
+
+.anim{opacity:0;transition:all 0.8s cubic-bezier(0.4,0,0.2,1);}
+.anim.visible{opacity:1;}
+.anim-up{transform:translateY(40px);}.anim-up.visible{transform:translateY(0);}
+.anim-left{transform:translateX(-60px);}.anim-left.visible{transform:translateX(0);}
+.anim-right{transform:translateX(60px);}.anim-right.visible{transform:translateX(0);}
+
+.hero{position:relative;min-height:85vh;display:flex;align-items:center;overflow:hidden;padding:120px 24px 80px;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg-image{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&q=80') center center/cover no-repeat;opacity:0.45;transition:opacity 1s;}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,0.6) 0%,rgba(10,22,40,0.45) 30%,rgba(10,22,40,0.55) 60%,rgba(10,22,40,0.9) 100%);}
+.hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 25% 40%,rgba(74,175,225,0.12) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 60%,rgba(30,80,160,0.08) 0%,transparent 50%);animation:heroGrad 15s ease-in-out infinite alternate;}
+@keyframes heroGrad{0%{opacity:0.5;transform:scale(1);}100%{opacity:0.9;transform:scale(1.04);}}
+.hero-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(74,175,225,0.1),transparent);pointer-events:none;}
+.hero-line:nth-child(1){width:100%;top:30%;animation:lineDrift 20s linear infinite;}
+.hero-line:nth-child(2){width:70%;top:60%;left:15%;animation:lineDrift 24s linear infinite reverse;}
+.hero-line:nth-child(3){width:50%;top:80%;left:25%;animation:lineDrift 18s linear infinite;}
+@keyframes lineDrift{0%{transform:translateX(-5%);}50%{transform:translateX(5%);}100%{transform:translateX(-5%);}}
+#heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center;}
+.hero-content h1{font-size:clamp(2.8rem,6vw,4.2rem);margin-bottom:28px;opacity:0;animation:fadeUp 0.8s ease-out 0.3s forwards;line-height:1.15;}
+.hero-content h1 .glow-text{background:linear-gradient(135deg,#fff 10%,#4AAFE1 45%,#aee4ff 55%,#fff 90%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:heroShimmer 5s ease-in-out infinite;}
+@keyframes heroShimmer{0%{background-position:0% center;}50%{background-position:100% center;}100%{background-position:0% center;}}
+.hero-content h1::after{font-size:clamp(2.8rem,6vw,4.2rem);}
+.hero-content p{font-size:1.2rem;line-height:1.8;color:rgba(255,255,255,0.8);max-width:650px;margin:0 auto;opacity:0;animation:fadeUp 0.8s ease-out 0.6s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s ease-out 1.5s forwards;}
+.scroll-hint span{font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.35);}
+.scroll-arrow{width:18px;height:18px;border-right:2px solid rgba(255,255,255,0.25);border-bottom:2px solid rgba(255,255,255,0.25);transform:rotate(45deg);animation:scrollBounce 2s ease-in-out infinite;}
+@keyframes scrollBounce{0%,100%{transform:rotate(45deg) translate(0,0);opacity:0.3;}50%{transform:rotate(45deg) translate(5px,5px);opacity:0.8;}}
+
+.partnerships{padding:100px 24px;position:relative;overflow:hidden;}
+.partnerships-bg{position:absolute;inset:0;z-index:0;}
+.partnerships-bg-pattern{position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,#4AAFE1 1px,transparent 0);background-size:40px 40px;}
+.partnerships-bg-overlay{position:absolute;inset:0;background:#f5f7fa;}
+.partnerships-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.partnerships-header{text-align:center;margin-bottom:70px;}
+.partnerships-header h2{font-size:2rem;margin-bottom:12px;}
+.partnerships-header p{font-size:1rem;color:#777;}
+.partner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;}
+.partner-card{background:#fff;border-radius:20px;padding:0;border:1px solid rgba(0,0,0,0.05);position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);}
+.partner-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4AAFE1,#1a6faa);transform:scaleX(0);transform-origin:left;transition:transform 0.5s ease;z-index:3;}
+.partner-card:hover::before{transform:scaleX(1);}
+.partner-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(74,175,225,0.15);border-color:rgba(74,175,225,0.2);}
+.partner-card-body{padding:28px 36px 36px;}
+.partner-card h3{font-size:1.25rem;font-weight:700;color:#0a1628;margin-bottom:12px;transition:color 0.3s;}
+.partner-card:hover h3{color:#1a7ab8;}
+.partner-card p{font-size:0.95rem;line-height:1.75;color:#555;}
+.partner-number{position:absolute;top:20px;right:24px;font-size:3.5rem;font-weight:900;color:rgba(74,175,225,0.05);line-height:1;transition:color 0.3s;z-index:2;}
+.partner-card:hover .partner-number{color:rgba(74,175,225,0.1);}
+.partner-illustration{width:100%;height:160px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.partner-illustration svg{width:100%;height:100%;}
+
+.cta-section{position:relative;padding:100px 24px;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;z-index:0;}
+.cta-bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4;}
+.cta-bg-orb:nth-child(1){width:400px;height:400px;top:-10%;left:-5%;background:rgba(74,175,225,0.12);animation:ctaOrb 18s ease-in-out infinite alternate;}
+.cta-bg-orb:nth-child(2){width:300px;height:300px;bottom:-10%;right:-5%;background:rgba(30,80,160,0.1);animation:ctaOrb 22s ease-in-out infinite alternate-reverse;}
+@keyframes ctaOrb{0%{transform:translate(0,0) scale(1);}100%{transform:translate(30px,-20px) scale(1.15);}}
+.cta-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.cta-illustration{border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;aspect-ratio:4/3;}
+.cta-illustration img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
+.cta-illustration:hover img{transform:scale(1.04);}
+.cta-illustration::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,175,225,0.1),transparent);pointer-events:none;}
+.cta-text h2{font-size:2.2rem;margin-bottom:20px;}
+.cta-text p{font-size:1.1rem;line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:32px;}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#4AAFE1,#1a6faa);color:white;padding:16px 36px;font-size:1rem;font-weight:600;border-radius:12px;transition:all 0.3s;box-shadow:0 8px 24px rgba(74,175,225,0.25);}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(74,175,225,0.35);color:white;gap:14px;}
+.cta-btn::after{content:'→';transition:transform 0.3s;}
+.cta-btn:hover::after{transform:translateX(4px);}
+
+.footer{background:#0a1628;border-top:1px solid rgba(255,255,255,0.06);padding:60px 24px 30px;}
+.footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:40px;}
+.footer-logo img{height:36px;width:auto;}
+.footer-social{display:flex;gap:16px;margin-top:20px;}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;}
+.footer-social a:hover{background:rgba(74,175,225,0.1);border-color:rgba(74,175,225,0.3);}
+.footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.footer-column h3{font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;color:rgba(255,255,255,0.9);}
+.footer-column ul{list-style:none;}
+.footer-column li{margin-bottom:12px;}
+.footer-column a{color:rgba(255,255,255,0.5);font-size:0.9rem;transition:color 0.3s;}
+.footer-column a:hover{color:#4AAFE1;}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:30px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;}
+.footer-bottom p{color:rgba(255,255,255,0.4);font-size:0.85rem;}
+
+@media(max-width:1024px){.partner-grid{grid-template-columns:1fr;}.cta-inner{grid-template-columns:1fr;text-align:center;}.cta-illustration{max-width:500px;margin:0 auto;}.footer-links{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){.nav-menu{width:100%;right:-100%;}.footer-content{grid-template-columns:1fr;gap:40px;}.footer-links{grid-template-columns:1fr;}.top-bar{padding:14px 20px;}.partner-illustration{height:130px;}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="topBar">
+  <div class="top-bar-logo"><a href="file:///"><img src="./Partner with us - System1_files/SST_BIG.D-57306488.svg" alt="System1"></a></div>
+</div>
+
+<!-- NAV -->
+<div class="hamburger" id="hamburger"><div class="hamburger-lines"><div class="hamburger-line"></div><div class="hamburger-line"></div><div class="hamburger-line"></div></div></div>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-menu" id="navMenu">
+  <ul>
+    <li><div class="nav-section-label">Main</div></li>
+    <li><a href="file:///">Home</a></li>
+    <li><a href="file:///who-we-are">Who We Are</a></li>
+    <li><a href="file:///what-we-do">What We Do</a></li>
+    <li><div class="nav-section-label">Careers</div></li>
+    <li><a href="file:///careers">Work For System1</a></li>
+    <li><a href="file:///job-openings">Job Openings</a></li>
+    <li><div class="nav-section-label">Connect</div></li>
+    <li><a href="file:///partner" class="active-link">Partner With Us</a></li>
+    <li><a href="file:///advertisers">Advertisers</a></li>
+    <li><a href="file:///press">Press</a></li>
+    <li><a href="file:///blog">Blog</a></li>
+    <li><a href="file:///contact">Contact</a></li>
+    <li><div class="nav-section-label">Resources</div></li>
+    <li><a href="https://ir.system1.com/">Investors</a></li>
+    <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+    <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-image"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div>
+    <canvas id="heroCanvas" width="3440" height="1120"></canvas>
+  </div>
+  <div class="hero-content">
+    <h1 class="glow-title" data-text="Partner with us"><span class="glow-text">Partner with us</span></h1>
+    <p>We view partnerships as central to the success of our company. Below are some of the ways in which we partner with leading companies.</p>
+  </div>
+  <div class="scroll-hint"><span>Explore</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section class="partnerships">
+  <div class="partnerships-bg"><div class="partnerships-bg-overlay"></div><div class="partnerships-bg-pattern"></div></div>
+  <div class="partnerships-inner">
+    <div class="partnerships-header anim anim-up visible">
+      <h2 class="glow-title glow-dark" data-text="How We Partner"><span class="glow-text">How We Partner</span></h2>
+      <p>Driving results together across search, commerce, travel, and audience growth</p>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card anim anim-up">
+        <div class="partner-number">01</div>
+        <div class="partner-illustration">
+          <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="160" fill="#f0f6fb"></rect>
+            <rect x="60" y="20" width="380" height="120" rx="10" fill="white" stroke="#d0dbe6" stroke-width="1.5"></rect>
+            <rect x="60" y="20" width="380" height="28" rx="10" fill="#e8eef4"></rect>
+            <rect x="60" y="38" width="380" height="10" fill="#e8eef4"></rect>
+            <circle cx="78" cy="34" r="5" fill="#ff6b6b"></circle><circle cx="94" cy="34" r="5" fill="#ffc53d"></circle><circle cx="110" cy="34" r="5" fill="#51cf66"></circle>
+            <rect x="130" y="28" width="250" height="16" rx="8" fill="white" stroke="#c8d6e0" stroke-width="1"></rect>
+            <text x="145" y="40" font-family="sans-serif" font-size="8" fill="#aaa">https://www.search-partner.com</text>
+            <rect x="120" y="70" width="260" height="36" rx="18" fill="white" stroke="#4AAFE1" stroke-width="2"></rect>
+            <text x="145" y="93" font-family="sans-serif" font-size="12" fill="#999">Search the web...</text>
+            <circle cx="355" cy="88" r="8" stroke="#4AAFE1" stroke-width="2" fill="none"></circle>
+            <line x1="361" y1="94" x2="367" y2="100" stroke="#4AAFE1" stroke-width="2" stroke-linecap="round"></line>
+            <rect x="120" y="115" width="180" height="4" rx="2" fill="#4AAFE1" opacity="0.2"></rect>
+            <rect x="120" y="124" width="140" height="3" rx="1.5" fill="#dde5ed"></rect>
+            <rect x="310" y="112" width="50" height="18" rx="4" fill="#4AAFE1" opacity="0.1"></rect>
+            <text x="318" y="124" font-family="sans-serif" font-size="7" fill="#4AAFE1" font-weight="600">Google</text>
+            <rect x="365" y="112" width="40" height="18" rx="4" fill="#4AAFE1" opacity="0.1"></rect>
+            <text x="374" y="124" font-family="sans-serif" font-size="7" fill="#4AAFE1" font-weight="600">Bing</text>
+          </svg>
+        </div>
+        <div class="partner-card-body">
+          <h3>Search solutions for publishers</h3>
+          <p>We provide search solutions, including white label site search and hosted search solutions, for many of the world's largest publishers. Our longstanding partnerships with Google, Bing and Yahoo allow us to provide the best results to users and generate meaningful revenue for publishers.</p>
+        </div>
+      </div>
+      <div class="partner-card anim anim-up">
+        <div class="partner-number">02</div>
+        <div class="partner-illustration">
+          <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="160" fill="#f0f6fb"></rect>
+            <path d="M140 25 L360 25 L320 75 L310 75 L310 135 L190 135 L190 75 L180 75 Z" fill="#4AAFE1" opacity="0.08" stroke="#4AAFE1" stroke-width="1.5"></path>
+            <circle cx="180" cy="18" r="7" fill="#4AAFE1" opacity="0.5"></circle><circle cx="180" cy="10" r="5" fill="#4AAFE1" opacity="0.5"></circle>
+            <circle cx="210" cy="18" r="7" fill="#4AAFE1" opacity="0.45"></circle><circle cx="210" cy="10" r="5" fill="#4AAFE1" opacity="0.45"></circle>
+            <circle cx="240" cy="18" r="7" fill="#4AAFE1" opacity="0.4"></circle><circle cx="240" cy="10" r="5" fill="#4AAFE1" opacity="0.4"></circle>
+            <circle cx="270" cy="18" r="7" fill="#4AAFE1" opacity="0.45"></circle><circle cx="270" cy="10" r="5" fill="#4AAFE1" opacity="0.45"></circle>
+            <circle cx="300" cy="18" r="7" fill="#4AAFE1" opacity="0.5"></circle><circle cx="300" cy="10" r="5" fill="#4AAFE1" opacity="0.5"></circle>
+            <circle cx="330" cy="18" r="7" fill="#4AAFE1" opacity="0.45"></circle><circle cx="330" cy="10" r="5" fill="#4AAFE1" opacity="0.45"></circle>
+            <path d="M250 40 L250 55 M245 50 L250 55 L255 50" stroke="#4AAFE1" stroke-width="1.5" fill="none" opacity="0.4"></path>
+            <path d="M250 70 L250 85 M245 80 L250 85 L255 80" stroke="#4AAFE1" stroke-width="1.5" fill="none" opacity="0.4"></path>
+            <circle cx="250" cy="115" r="12" fill="#4AAFE1" opacity="0.25"></circle><circle cx="250" cy="105" r="8" fill="#4AAFE1" opacity="0.25"></circle>
+            <text x="250" y="142" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#4AAFE1" font-weight="600">QUALIFIED LEAD</text>
+            <text x="380" y="60" font-family="sans-serif" font-size="20" fill="#4AAFE1" opacity="0.15" font-weight="700">$</text>
+            <text x="400" y="90" font-family="sans-serif" font-size="28" fill="#4AAFE1" opacity="0.2" font-weight="700">$</text>
+            <text x="110" y="70" font-family="sans-serif" font-size="16" fill="#4AAFE1" opacity="0.12" font-weight="700">$</text>
+            <path d="M395 110 L405 110 L415 130 L385 130 Z" fill="none" stroke="#4AAFE1" stroke-width="1.5" opacity="0.25"></path>
+            <circle cx="392" cy="136" r="3" fill="#4AAFE1" opacity="0.25"></circle><circle cx="410" cy="136" r="3" fill="#4AAFE1" opacity="0.25"></circle>
+            <line x1="395" y1="110" x2="390" y2="104" stroke="#4AAFE1" stroke-width="1.5" opacity="0.25"></line>
+          </svg>
+        </div>
+        <div class="partner-card-body">
+          <h3>Affiliate and lead generation</h3>
+          <p>We partner with leading companies to provide lead generation and incremental commerce opportunities.</p>
+        </div>
+      </div>
+      <div class="partner-card anim anim-up">
+        <div class="partner-number">03</div>
+        <div class="partner-illustration">
+          <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="160" fill="#f0f6fb"></rect>
+            <line x1="50" y1="0" x2="50" y2="160" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="120" y1="0" x2="120" y2="160" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="190" y1="0" x2="190" y2="160" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="260" y1="0" x2="260" y2="160" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="330" y1="0" x2="330" y2="160" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="400" y1="0" x2="400" y2="160" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="0" y1="40" x2="500" y2="40" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="0" y1="80" x2="500" y2="80" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <line x1="0" y1="120" x2="500" y2="120" stroke="#4AAFE1" stroke-width="0.5" opacity="0.06"></line>
+            <path d="M80 140 Q120 100 180 90 Q250 78 300 60 Q360 40 420 50" stroke="#4AAFE1" stroke-width="3" fill="none" opacity="0.3" stroke-dasharray="8 4"></path>
+            <circle cx="80" cy="130" r="14" fill="#4AAFE1" opacity="0.2"></circle>
+            <path d="M80 110 C68 110 60 120 60 128 C60 142 80 155 80 155 C80 155 100 142 100 128 C100 120 92 110 80 110Z" fill="#4AAFE1" opacity="0.6"></path>
+            <circle cx="80" cy="126" r="6" fill="white" opacity="0.9"></circle>
+            <text x="80" y="130" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4AAFE1" font-weight="700">A</text>
+            <circle cx="420" cy="40" r="14" fill="#1a6faa" opacity="0.2"></circle>
+            <path d="M420 20 C408 20 400 30 400 38 C400 52 420 65 420 65 C420 65 440 52 440 38 C440 30 432 20 420 20Z" fill="#1a6faa" opacity="0.6"></path>
+            <circle cx="420" cy="36" r="6" fill="white" opacity="0.9"></circle>
+            <text x="420" y="40" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1a6faa" font-weight="700">B</text>
+            <rect x="220" y="95" width="16" height="25" rx="2" fill="#4AAFE1" opacity="0.12"></rect>
+            <rect x="224" y="100" width="4" height="4" rx="1" fill="#4AAFE1" opacity="0.2"></rect>
+            <rect x="224" y="108" width="4" height="4" rx="1" fill="#4AAFE1" opacity="0.2"></rect>
+            <rect x="320" y="65" width="20" height="30" rx="2" fill="#4AAFE1" opacity="0.1"></rect>
+            <rect x="324" y="70" width="5" height="5" rx="1" fill="#4AAFE1" opacity="0.15"></rect>
+            <rect x="331" y="70" width="5" height="5" rx="1" fill="#4AAFE1" opacity="0.15"></rect>
+            <rect x="324" y="80" width="5" height="5" rx="1" fill="#4AAFE1" opacity="0.15"></rect>
+            <rect x="331" y="80" width="5" height="5" rx="1" fill="#4AAFE1" opacity="0.15"></rect>
+            <circle cx="450" cy="130" r="18" fill="white" stroke="#4AAFE1" stroke-width="1" opacity="0.5"></circle>
+            <text x="450" y="120" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#4AAFE1" opacity="0.6" font-weight="700">N</text>
+            <text x="450" y="146" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#4AAFE1" opacity="0.4">S</text>
+            <text x="437" y="134" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#4AAFE1" opacity="0.4">W</text>
+            <text x="463" y="134" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#4AAFE1" opacity="0.4">E</text>
+          </svg>
+        </div>
+        <div class="partner-card-body">
+          <h3>Travel and local</h3>
+          <p>We are continually looking for new partners for our leading MapQuest property.</p>
+        </div>
+      </div>
+      <div class="partner-card anim anim-up">
+        <div class="partner-number">04</div>
+        <div class="partner-illustration">
+          <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="160" fill="#f0f6fb"></rect>
+            <line x1="80" y1="20" x2="80" y2="130" stroke="#c8d6e0" stroke-width="1.5"></line>
+            <line x1="80" y1="130" x2="430" y2="130" stroke="#c8d6e0" stroke-width="1.5"></line>
+            <line x1="80" y1="100" x2="430" y2="100" stroke="#e8eef4" stroke-width="0.7"></line>
+            <line x1="80" y1="70" x2="430" y2="70" stroke="#e8eef4" stroke-width="0.7"></line>
+            <line x1="80" y1="40" x2="430" y2="40" stroke="#e8eef4" stroke-width="0.7"></line>
+            <rect x="105" y="105" width="30" height="25" rx="3" fill="#4AAFE1" opacity="0.2"></rect>
+            <rect x="155" y="95" width="30" height="35" rx="3" fill="#4AAFE1" opacity="0.25"></rect>
+            <rect x="205" y="82" width="30" height="48" rx="3" fill="#4AAFE1" opacity="0.3"></rect>
+            <rect x="255" y="68" width="30" height="62" rx="3" fill="#4AAFE1" opacity="0.4"></rect>
+            <rect x="305" y="50" width="30" height="80" rx="3" fill="#4AAFE1" opacity="0.55"></rect>
+            <rect x="355" y="30" width="30" height="100" rx="3" fill="#4AAFE1" opacity="0.7"></rect>
+            <path d="M120 100 Q180 88 220 78 Q280 60 320 45 Q360 30 370 25" stroke="#1a6faa" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+            <path d="M365 30 L372 24 L368 32" fill="#1a6faa"></path>
+            <g opacity="0.4"><circle cx="120" cy="148" r="3.5" fill="#4AAFE1"></circle><circle cx="120" cy="143" r="2.5" fill="#4AAFE1"></circle></g>
+            <g opacity="0.4"><circle cx="170" cy="148" r="3.5" fill="#4AAFE1"></circle><circle cx="170" cy="143" r="2.5" fill="#4AAFE1"></circle><circle cx="182" cy="148" r="3.5" fill="#4AAFE1"></circle><circle cx="182" cy="143" r="2.5" fill="#4AAFE1"></circle></g>
+            <g opacity="0.4"><circle cx="220" cy="148" r="3.5" fill="#4AAFE1"></circle><circle cx="220" cy="143" r="2.5" fill="#4AAFE1"></circle><circle cx="232" cy="148" r="3.5" fill="#4AAFE1"></circle><circle cx="232" cy="143" r="2.5" fill="#4AAFE1"></circle><circle cx="226" cy="152" r="3.5" fill="#4AAFE1"></circle><circle cx="226" cy="147" r="2.5" fill="#4AAFE1"></circle></g>
+            <text x="75" y="104" text-anchor="end" font-family="sans-serif" font-size="7" fill="#aaa">25K</text>
+            <text x="75" y="74" text-anchor="end" font-family="sans-serif" font-size="7" fill="#aaa">50K</text>
+            <text x="75" y="44" text-anchor="end" font-family="sans-serif" font-size="7" fill="#aaa">75K</text>
+            <text x="430" y="22" font-family="sans-serif" font-size="10" fill="#4AAFE1" font-weight="700" opacity="0.5">→ USERS</text>
+          </svg>
+        </div>
+        <div class="partner-card-body">
+          <h3>Audience growth</h3>
+          <p>We also help publishers profitably grow new audiences through paid marketing, at scale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"><div class="cta-bg-orb"></div><div class="cta-bg-orb"></div></div>
+  <div class="cta-inner">
+    <div class="cta-illustration anim anim-left">
+      <img src="./Partner with us - System1_files/photo-1600880292203-757bb62b4baf" alt="Team collaborating around a table">
+    </div>
+    <div class="cta-text anim anim-right">
+      <h2 class="glow-title" data-text="Let&#39;s build something together."><span class="glow-text">Let's build something together.</span></h2>
+      <p>We're always looking for new opportunities to build meaningful partnerships. Let's start a conversation.</p>
+      <a href="file:///contact" class="cta-btn">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="./Partner with us - System1_files/SST_BIG.D-57306488.svg" alt="System1"></div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/system1co/"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+        <a href="https://www.linkedin.com/company/system1co"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="file:///">Home</a></li>
+          <li><a href="file:///who-we-are">Who We Are</a></li>
+          <li><a href="file:///what-we-do">What We Do</a></li>
+          <li><a href="file:///blog">Blog</a></li>
+          <li><a href="file:///press">Press</a></li>
+          <li><a href="file:///contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Careers &amp; Partners</h3>
+        <ul>
+          <li><a href="file:///careers">Work For System1</a></li>
+          <li><a href="file:///job-openings">Job Openings</a></li>
+          <li><a href="file:///partner">Partner With Us</a></li>
+          <li><a href="file:///advertisers">Advertisers</a></li>
+          <li><a href="https://ir.system1.com/">Investors</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+          <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+          <li><a href="file:///advertisers">CMP</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>Copyright © 2026 System1. All Rights Reserved.</p></div>
+</footer>
+
+<script>
+const hamburger=document.getElementById('hamburger'),navMenu=document.getElementById('navMenu'),navOverlay=document.getElementById('navOverlay');
+const toggle=()=>{hamburger.classList.toggle('active');navMenu.classList.toggle('active');navOverlay.classList.toggle('active');};
+hamburger.addEventListener('click',toggle);navOverlay.addEventListener('click',toggle);
+
+window.addEventListener('scroll',()=>{document.getElementById('topBar').classList.toggle('scrolled',window.scrollY>50);});
+
+const cv=document.getElementById('heroCanvas'),ctx=cv.getContext('2d');
+let w,h,pts=[];
+function resize(){const hero=document.querySelector('.hero');w=cv.width=hero.offsetWidth;h=cv.height=hero.offsetHeight;}
+resize();window.addEventListener('resize',resize);
+class Pt{
+  constructor(){this.reset();}
+  reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.s=Math.random()*1.8+0.4;this.vx=(Math.random()-0.5)*0.25;this.vy=(Math.random()-0.5)*0.25;this.o=Math.random()*0.4+0.05;this.p=Math.random()*Math.PI*2;}
+  update(){this.x+=this.vx;this.y+=this.vy;this.p+=0.015;if(this.x<0||this.x>w||this.y<0||this.y>h)this.reset();}
+  draw(){const o=this.o*(0.6+Math.sin(this.p)*0.4);ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(74,175,225,${o})`;ctx.fill();ctx.beginPath();ctx.arc(this.x,this.y,this.s*3,0,Math.PI*2);ctx.fillStyle=`rgba(74,175,225,${o*0.12})`;ctx.fill();}
+}
+for(let i=0;i<45;i++)pts.push(new Pt());
+let mouse={x:-1e3,y:-1e3};
+document.querySelector('.hero').addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+document.querySelector('.hero').addEventListener('mouseleave',()=>{mouse.x=-1e3;mouse.y=-1e3;});
+function animLoop(){
+  ctx.clearRect(0,0,w,h);
+  pts.forEach(p=>{p.update();const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){const f=(150-d)/150*0.5;p.x-=dx*f*0.02;p.y-=dy*f*0.02;}p.draw();});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(74,175,225,${0.06*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke();}}
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+window.addEventListener('scroll',()=>{const sy=window.scrollY,hero=document.querySelector('.hero');if(sy<hero.offsetHeight){const c=document.querySelector('.hero-content');c.style.transform=`translateY(${sy*0.25}px)`;c.style.opacity=1-sy/(hero.offsetHeight*0.9);document.querySelector('.scroll-hint').style.opacity=Math.max(0,1-sy/200);}});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+const gridObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.partner-card').forEach((c,i)=>{c.style.transitionDelay=(i*0.15)+'s';setTimeout(()=>c.classList.add('visible'),10);});gridObs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.partner-grid').forEach(el=>gridObs.observe(el));
+</script>
+
+
+</body></html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///Users/michael.sugarman/Downloads/system1-lander.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; background: #0a1628; }
+        
+        .hamburger { position: fixed; top: 30px; right: 30px; z-index: 1001; cursor: pointer; background: rgba(10, 22, 40, 0.8); backdrop-filter: blur(10px); padding: 15px; border-radius: 8px; border: 1px solid rgba(74, 158, 255, 0.3); transition: all 0.3s; }
+        .hamburger:hover { background: rgba(74, 158, 255, 0.2); border-color: rgba(74, 158, 255, 0.6); }
+        .hamburger-lines { display: flex; flex-direction: column; gap: 6px; }
+        .hamburger-line { width: 30px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s; }
+        .hamburger.active .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(9px, 9px); }
+        .hamburger.active .hamburger-line:nth-child(2) { opacity: 0; }
+        .hamburger.active .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(9px, -9px); }
+        
+        .nav-menu { position: fixed; top: 0; right: -420px; width: 420px; height: 100vh; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(20px); z-index: 1000; padding: 90px 50px 50px; transition: right 0.4s; border-left: 1px solid rgba(74, 158, 255, 0.3); overflow-y: auto; }
+        .nav-menu.active { right: 0; }
+        .nav-menu ul { list-style: none; }
+        .nav-menu li { margin-bottom: 8px; opacity: 0; transform: translateX(50px); transition: all 0.3s; }
+        .nav-menu.active li { opacity: 1; transform: translateX(0); }
+        .nav-menu.active li:nth-child(1){transition-delay:0.08s;}.nav-menu.active li:nth-child(2){transition-delay:0.1s;}.nav-menu.active li:nth-child(3){transition-delay:0.12s;}.nav-menu.active li:nth-child(4){transition-delay:0.14s;}.nav-menu.active li:nth-child(5){transition-delay:0.16s;}.nav-menu.active li:nth-child(6){transition-delay:0.18s;}.nav-menu.active li:nth-child(7){transition-delay:0.2s;}.nav-menu.active li:nth-child(8){transition-delay:0.22s;}.nav-menu.active li:nth-child(9){transition-delay:0.24s;}.nav-menu.active li:nth-child(10){transition-delay:0.26s;}.nav-menu.active li:nth-child(11){transition-delay:0.28s;}.nav-menu.active li:nth-child(12){transition-delay:0.3s;}.nav-menu.active li:nth-child(13){transition-delay:0.32s;}.nav-menu.active li:nth-child(14){transition-delay:0.34s;}.nav-menu.active li:nth-child(15){transition-delay:0.36s;}
+        .nav-section-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(74,158,255,0.5);padding:16px 0 8px;border-top:1px solid rgba(255,255,255,0.06);margin-top:8px;}
+        .nav-menu li:first-child .nav-section-label{border-top:none;margin-top:0;padding-top:0;}
+        .nav-menu a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 1.25rem; font-weight: 500; letter-spacing: 1px; transition: all 0.3s; display: inline-block; padding: 4px 0; }
+        .nav-menu a:hover { color: #4A9EFF; transform: translateX(10px); }
+        .nav-menu a.active-link { color: #4A9EFF; font-weight: 600; }
+        .nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .nav-overlay.active { opacity: 1; visibility: visible; }
+        
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0a1628 url('https://d1ymz67w5raq8g.cloudfront.net/Pictures/480xAny/8/4/0/130840_shutterstock_476872021.jpg') center/cover; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 22, 40, 0.65); z-index: 1; }
+        #canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; }
+        .floating-brands { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+        .floating-brands::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(10, 22, 40, 1) 0%, rgba(10, 22, 40, 0) 70%); z-index: 3; }
+        .brand-logo { position: absolute; opacity: 0; font-family: Arial, sans-serif; font-weight: bold; white-space: nowrap; z-index: 2; }
+        
+        @keyframes floatL { 0% { transform: translateX(-30vw); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(110vw); opacity: 0; } }
+        @keyframes floatR { 0% { transform: translateX(110vw); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(-30vw); opacity: 0; } }
+        @keyframes floatUp { 0% { transform: translateY(110vh); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-20vh); opacity: 0; } }
+        @keyframes floatDown { 0% { transform: translateY(-20vh); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(110vh); opacity: 0; } }
+        
+        .content { position: relative; z-index: 3; text-align: center; max-width: 1400px; padding: 0 40px; }
+        .logo-container { opacity: 0; transform: scale(0.3); animation: appear 1s ease-out forwards; margin-bottom: 50px; }
+        @keyframes appear { to { opacity: 1; transform: scale(1); } }
+        .system1-logo { display: block; filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.9)); }
+        .system1-logo img { height: 120px; width: auto; }
+        
+        .tagline-container { display: flex; justify-content: center; align-items: center; gap: 0; flex-wrap: wrap; }
+        .tagline-phrase { display: inline-flex; align-items: center; font-size: 1.9rem; font-weight: 400; color: white; opacity: 0; transform: translateY(20px); text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5); letter-spacing: 0.5px; }
+        .tagline-phrase.visible { animation: fadeInUp 0.8s ease-out forwards; }
+        .tagline-phrase:nth-child(1).visible { animation-delay: 1.2s; }
+        .tagline-phrase:nth-child(2).visible { animation-delay: 1.8s; }
+        .tagline-phrase:nth-child(3).visible { animation-delay: 2.4s; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .tagline-bullet { color: #4A9EFF; margin: 0 20px; font-size: 1.5rem; opacity: 0; }
+        .tagline-phrase.visible .tagline-bullet { animation: fadeIn 0.5s ease-out forwards; animation-delay: inherit; }
+        .tagline-phrase:first-child .tagline-bullet { display: none; }
+        @keyframes fadeIn { to { opacity: 1; } }
+        
+        .ramp-section { padding: 120px 40px; background: linear-gradient(180deg, #e8eef5 0%, #f5f5f5 100%); }
+        .ramp-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .ramp-text h2 { font-size: 3rem; font-weight: 700; color: #0a1628; margin-bottom: 30px; line-height: 1.2; }
+        .ramp-text p { font-size: 1.1rem; line-height: 1.8; color: #333; margin-bottom: 40px; }
+        .learn-more-btn { background: white; color: #0a1628; border: 2px solid #0a1628; padding: 15px 40px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; display: inline-block; }
+        .learn-more-btn:hover { background: #0a1628; color: white; }
+        .ramp-visual { position: relative; height: 500px; }
+        #rampCanvas { width: 100%; height: 100%; }
+        
+        .tech-section { padding: 120px 40px; background: #0a1628; }
+        .tech-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+        .tech-statement { color: white; }
+        .tech-bars { display: flex; gap: 10px; margin-bottom: 40px; }
+        .tech-bar { width: 8px; border-radius: 4px; animation: grow 1.5s ease-out forwards; transform-origin: bottom; }
+        @keyframes grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+        .bar-pink { height: 120px; background: linear-gradient(180deg, #FF6B9D 0%, #C9184A 100%); animation-delay: 0.2s; }
+        .bar-blue { height: 100px; background: linear-gradient(180deg, #4A9EFF 0%, #0077B6 100%); animation-delay: 0.4s; }
+        .bar-cyan { height: 140px; background: linear-gradient(180deg, #06FFA5 0%, #00B4D8 100%); animation-delay: 0.6s; }
+        .tech-statement h2 { font-size: 2.5rem; font-weight: 700; line-height: 1.3; margin-bottom: 30px; }
+        .tech-statement p { font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.8); }
+        .metrics-display { display: flex; justify-content: center; align-items: center; }
+        .metric-circle { position: relative; width: 400px; height: 400px; }
+        .metric-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .metric-bg { fill: none; stroke: rgba(74, 158, 255, 0.1); stroke-width: 2; }
+        .metric-ring { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 502; stroke-dashoffset: 502; }
+        .ring-1 { stroke: #4A9EFF; animation: drawRing 2s ease-out 0.5s forwards; }
+        .ring-2 { stroke: #06FFA5; animation: drawRing 2s ease-out 0.8s forwards; }
+        .ring-3 { stroke: #FF6B9D; animation: drawRing 2s ease-out 1.1s forwards; }
+        @keyframes drawRing { to { stroke-dashoffset: 0; } }
+        .metric-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; }
+        .metric-item { margin-bottom: 40px; }
+        .metric-item:last-child { margin-bottom: 0; }
+        .metric-value { font-size: 4rem; font-weight: 900; color: #4A9EFF; display: inline-block; }
+        .metric-value-large { font-size: 5rem; font-weight: 900; color: #06FFA5; display: inline-block; }
+        .metric-suffix { font-size: 3rem; font-weight: 900; color: white; display: inline-block; margin-left: 5px; }
+        .metric-label { font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); margin-top: 5px; text-transform: lowercase; }
+        
+        .brands-section { padding: 100px 40px; background: #f5f5f5; text-align: center; }
+        .brands-section h2 { font-size: 3rem; font-weight: 700; color: #0a1628; margin-bottom: 60px; }
+        .brands-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .brand-card { background: white; border-radius: 16px; padding: 50px 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); cursor: pointer; transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); position: relative; overflow: hidden; text-align: left; }
+        .brand-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; transition: height 0.4s; }
+        .brand-card:nth-child(1)::before { background: linear-gradient(135deg, #FFB347, #FF6723); }
+        .brand-card:nth-child(2)::before { background: linear-gradient(135deg, #4A9EFF, #0057B8); }
+        .brand-card:nth-child(3)::before { background: linear-gradient(135deg, #06FFA5, #00B4D8); }
+        .brand-card:hover { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
+        .brand-card:hover::before { height: 6px; }
+        .brand-card-logo { height: 36px; width: auto; margin-bottom: 28px; display: block; }
+        .brand-card-tag { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; opacity: 0.5; }
+        .brand-card-desc { font-size: 1rem; line-height: 1.7; color: #555; margin-bottom: 28px; }
+        .brand-card-link { font-size: 0.95rem; font-weight: 600; color: #0a1628; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: gap 0.3s; }
+        .brand-card:hover .brand-card-link { gap: 14px; }
+        .brand-card-link span { transition: transform 0.3s; }
+        .brand-card:hover .brand-card-link span { transform: translateX(2px); }
+        @media (max-width: 1024px) { .brands-grid { grid-template-columns: 1fr; max-width: 500px; } }
+        
+        .careers-section { padding: 0; background: #f5f5f5; }
+        .careers-content { display: grid; grid-template-columns: 1fr 1fr; }
+        .careers-video { position: relative; overflow: hidden; cursor: pointer; background: #000; height: 700px; }
+        .careers-video video, .careers-video img { width: 100%; height: 100%; object-fit: cover; }
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3); display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity 0.3s; }
+        .video-overlay.hidden { opacity: 0; pointer-events: none; }
+        .play-button { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #0a1628; transition: transform 0.3s; }
+        .careers-video:hover .play-button { transform: scale(1.1); }
+        .conference-badge { position: absolute; top: 30px; left: 30px; background: rgba(10, 22, 40, 0.9); padding: 15px 20px; border-radius: 8px; color: white; display: flex; align-items: center; gap: 15px; z-index: 10; }
+        .badge-logo { font-weight: 900; font-size: 1.5rem; background: linear-gradient(135deg, #4A9EFF 0%, #06FFA5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .badge-text { font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+        .video-caption { position: absolute; bottom: 30px; left: 30px; right: 30px; background: rgba(0, 0, 0, 0.8); padding: 15px 20px; border-radius: 8px; color: white; font-size: 0.95rem; line-height: 1.4; z-index: 10; }
+        .careers-text { padding: 80px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, #00d4ff 0%, #0099ff 25%, #6b5bff 50%, #ff00ff 75%, #ff6b9d 100%); background-size: 200% 200%; animation: shift 8s ease infinite; height: 700px; }
+        @keyframes shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .careers-heading { font-size: 4.5vw; font-weight: 900; color: white; margin-bottom: 30px; line-height: 1.1; letter-spacing: -1px; opacity: 0; transform: translateX(-100px); text-shadow: 0 0 30px rgba(255, 255, 255, 0.5); }
+        .careers-heading.animate-in { animation: slideInFromLeft 1s ease-out forwards, textPulse 2s ease-in-out 1s infinite; }
+        @keyframes slideInFromLeft { to { opacity: 1; transform: translateX(0); } }
+        @keyframes textPulse { 0%, 100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3); transform: scale(1); } 50% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.5); transform: scale(1.02); } }
+        .careers-description { font-size: 1.1rem; line-height: 1.8; color: white; margin-bottom: 40px; opacity: 0; transform: translateX(100px); text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+        .careers-description.animate-in { animation: slideInFromRight 1s ease-out 0.3s forwards, subtlePulse 3s ease-in-out 1.3s infinite; }
+        @keyframes slideInFromRight { to { opacity: 1; transform: translateX(0); } }
+        @keyframes subtlePulse { 0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); opacity: 1; } 50% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); opacity: 0.95; } }
+        .careers-btn { background: white; color: #0a1628; border: 2px solid white; padding: 15px 40px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; align-self: flex-start; text-decoration: none; display: inline-block; }
+        .careers-btn:hover { background: transparent; color: white; }
+        
+        .footer { background: #0a1628; color: white; padding: 60px 40px 30px; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 80px; margin-bottom: 40px; }
+        .footer-logo { display: block; }
+        .footer-logo img { height: 40px; width: auto; }
+        .footer-social{display:flex;gap:16px;margin-top:20px;}
+        .footer-social a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;}
+        .footer-social a:hover{background:rgba(74,158,255,0.1);border-color:rgba(74,158,255,0.3);}
+        .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-column h3 { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 12px; }
+        .footer-column a { color: rgba(255, 255, 255, 0.5); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-column a:hover { color: #4A9EFF; }
+        .footer-bottom { max-width: 1400px; margin: 0 auto; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .footer-bottom p { color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; }
+        
+        @media (max-width: 1024px) {
+            .ramp-content, .tech-content { grid-template-columns: 1fr; }
+            .careers-content { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .footer-links { grid-template-columns: repeat(2, 1fr); }
+            .tagline-container { flex-direction: column; gap: 15px; }
+            .tagline-bullet { display: none !important; }
+        }
+        @media (max-width: 768px) {
+            .system1-logo { font-size: 80px; }
+            .tagline-phrase { font-size: 1.4rem; }
+            .nav-menu { width: 100%; right: -100%; }
+            .footer-links { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hamburger" id="hamburger">
+        <div class="hamburger-lines">
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+        </div>
+    </div>
+    
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-menu" id="navMenu">
+        <ul>
+            <li><div class="nav-section-label">Main</div></li>
+            <li><a href="file:///" class="active-link">Home</a></li>
+            <li><a href="file:///who-we-are">Who We Are</a></li>
+            <li><a href="file:///what-we-do">What We Do</a></li>
+            <li><div class="nav-section-label">Careers</div></li>
+            <li><a href="file:///careers">Work For System1</a></li>
+            <li><a href="file:///job-openings">Job Openings</a></li>
+            <li><div class="nav-section-label">Connect</div></li>
+            <li><a href="file:///partner">Partner With Us</a></li>
+            <li><a href="file:///advertisers">Advertisers</a></li>
+            <li><a href="file:///press">Press</a></li>
+            <li><a href="file:///blog">Blog</a></li>
+            <li><a href="file:///contact">Contact</a></li>
+            <li><div class="nav-section-label">Resources</div></li>
+            <li><a href="https://ir.system1.com/">Investors</a></li>
+            <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+            <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <canvas id="canvas" width="3440" height="1318"></canvas>
+        <div class="floating-brands" id="brandsContainer"></div>
+        <div class="content">
+            <div class="logo-container">
+                <div class="system1-logo">
+                    <img src="./System1 Landing Page_files/SST_BIG.D-57306488.svg" alt="System1">
+                </div>
+            </div>
+            <div class="tagline-container">
+                <span class="tagline-phrase visible"><span class="tagline-bullet">•</span>Trusted Consumer Brands</span>
+                <span class="tagline-phrase visible"><span class="tagline-bullet">•</span>Precision Marketing</span>
+                <span class="tagline-phrase visible"><span class="tagline-bullet">•</span>AI Innovation</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="ramp-section">
+        <div class="ramp-content">
+            <div class="ramp-text">
+                <h2>Responsive Acquisition Marketing Platform (RAMP)</h2>
+                <p>Our best-in-class technology &amp; data science power our Responsive Acquisition Marketing Platform. RAMP is omni-channel &amp; omni-vertical, and built for a privacy-centric world.</p>
+                <a href="file:///what-we-do" class="learn-more-btn">Learn more</a>
+            </div>
+            <div class="ramp-visual">
+                <canvas id="rampCanvas" width="660" height="500"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section">
+        <div class="tech-content">
+            <div class="tech-statement">
+                <div class="tech-bars">
+                    <div class="tech-bar bar-pink"></div>
+                    <div class="tech-bar bar-blue"></div>
+                    <div class="tech-bar bar-cyan"></div>
+                </div>
+                <h2>We're a technology company, first and foremost</h2>
+                <p>Our growing team of over 300 people is an incredible cohort of engineers, product managers, data scientists, &amp; buy- and sell-side experts.</p>
+            </div>
+            <div class="metrics-display">
+                <div class="metric-circle">
+                    <svg viewBox="0 0 200 200">
+                        <circle class="metric-bg" cx="100" cy="100" r="80"></circle>
+                        <circle class="metric-ring ring-1" cx="100" cy="100" r="80"></circle>
+                        <circle class="metric-ring ring-2" cx="100" cy="100" r="65"></circle>
+                        <circle class="metric-ring ring-3" cx="100" cy="100" r="50"></circle>
+                    </svg>
+                    <div class="metric-content">
+                        <div class="metric-item">
+                            <div class="metric-value"><span id="v1">124</span></div>
+                            <div class="metric-suffix">M+</div>
+                            <div class="metric-label">monthly visitors</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value-large">$<span id="v2">1.0</span></div>
+                            <div class="metric-suffix">B</div>
+                            <div class="metric-label">annual buy/sell revenue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands-section">
+        <h2>Our brands</h2>
+        <div class="brands-grid">
+            <div class="brand-card">
+                <img class="brand-card-logo" src="./System1 Landing Page_files/startpage-logo.svg" alt="Startpage">
+                <div class="brand-card-tag">Private Search</div>
+                <p class="brand-card-desc">The world's most private search engine. Browse and search without being tracked, profiled, or targeted.</p>
+                <a href="file:///what-we-do" class="brand-card-link">Learn more <span>→</span></a>
+            </div>
+            <div class="brand-card">
+                <img class="brand-card-logo" src="./System1 Landing Page_files/mapquest-logo.svg" alt="MapQuest">
+                <div class="brand-card-tag">Navigation &amp; Maps</div>
+                <p class="brand-card-desc">America's pioneering mapping platform delivering directions, traffic data, and local search to millions of users.</p>
+                <a href="file:///what-we-do" class="brand-card-link">Learn more <span>→</span></a>
+            </div>
+            <div class="brand-card">
+                <img class="brand-card-logo" src="./System1 Landing Page_files/couponfollow-logo.svg" alt="CouponFollow">
+                <div class="brand-card-tag">Savings &amp; Deals</div>
+                <p class="brand-card-desc">A leading destination for coupon codes and savings, helping consumers find the best deals across thousands of retailers.</p>
+                <a href="file:///what-we-do" class="brand-card-link">Learn more <span>→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="careers-section">
+        <div class="careers-content">
+            <div class="careers-video" id="careersVideo">
+                <img src="./System1 Landing Page_files/130840_shutterstock_476872021.jpg" alt="ICR Conference 2025" id="videoThumbnail">
+                <div class="video-overlay" id="videoOverlay">
+                    <div class="play-button">▶</div>
+                </div>
+                <div class="conference-badge">
+                    <div class="badge-logo">ICR</div>
+                    <div class="badge-text">Conference<br>2025</div>
+                </div>
+                <div class="video-caption">System1 CFO Tridi Kidambi speaks at ICR Conference 2025</div>
+            </div>
+            <div class="careers-text">
+                <h2 class="careers-heading animate-in">Come work with us</h2>
+                <p class="careers-description animate-in">We have big ideas, a growth mindset &amp; ambitious goals, and we're looking for talented people who share our passion.</p>
+                <a href="file:///job-openings" class="careers-btn">Current openings</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="./System1 Landing Page_files/SST_BIG(1).D-57306488.svg" alt="System1">
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/system1co/"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                    <a href="https://www.linkedin.com/company/system1co"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="file:///">Home</a></li>
+                        <li><a href="file:///who-we-are">Who We Are</a></li>
+                        <li><a href="file:///what-we-do">What We Do</a></li>
+                        <li><a href="file:///blog">Blog</a></li>
+                        <li><a href="file:///press">Press</a></li>
+                        <li><a href="file:///contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Careers &amp; Partners</h3>
+                    <ul>
+                        <li><a href="file:///careers">Work For System1</a></li>
+                        <li><a href="file:///job-openings">Job Openings</a></li>
+                        <li><a href="file:///partner">Partner With Us</a></li>
+                        <li><a href="file:///advertisers">Advertisers</a></li>
+                        <li><a href="https://ir.system1.com/">Investors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+                        <li><a href="file:///advertisers">CMP</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 SYSTEM1. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== HERO CIRCUIT BOARD ANIMATION ==========
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let pulsePhase = 0;
+        
+        class CircuitPath {
+            constructor(existing = []) {
+                this.points = [];
+                this.width = 1.5 + Math.random();
+                let cx, cy;
+                if (existing.length > 0 && Math.random() > 0.3) {
+                    const rp = existing[Math.floor(Math.random() * existing.length)];
+                    const ep = rp.points[rp.points.length - 1];
+                    cx = ep.x; cy = ep.y;
+                } else {
+                    const s = Math.floor(Math.random() * 4);
+                    if (s === 0) { cx = Math.random() * canvas.width; cy = 0; }
+                    else if (s === 1) { cx = canvas.width; cy = Math.random() * canvas.height; }
+                    else if (s === 2) { cx = Math.random() * canvas.width; cy = canvas.height; }
+                    else { cx = 0; cy = Math.random() * canvas.height; }
+                }
+                this.points.push({ x: cx, y: cy });
+                const segs = 4 + Math.floor(Math.random() * 4);
+                let h = Math.random() > 0.5;
+                for (let i = 0; i < segs; i++) {
+                    const d = 100 + Math.random() * 120;
+                    if (h) { cx += (Math.random() > 0.5 ? 1 : -1) * d; cx = Math.max(0, Math.min(canvas.width, cx)); }
+                    else { cy += (Math.random() > 0.5 ? 1 : -1) * d; cy = Math.max(0, Math.min(canvas.height, cy)); }
+                    this.points.push({ x: cx, y: cy }); h = !h;
+                }
+                if (existing.length > 0 && Math.random() > 0.5) {
+                    const rp = existing[Math.floor(Math.random() * existing.length)];
+                    const pt = rp.points[Math.floor(Math.random() * rp.points.length)];
+                    this.points.push({ x: pt.x, y: pt.y });
+                }
+            }
+            draw(gi) {
+                if (this.points.length < 2) return;
+                const cX = canvas.width / 2, cY = canvas.height / 2, cr = 700;
+                const bo = 0.15, po = bo + (gi * 0.12);
+                ctx.strokeStyle = `rgba(100,180,120,${po})`;
+                ctx.lineWidth = this.width; ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+                ctx.shadowBlur = 3 + gi * 4; ctx.shadowColor = `rgba(120,200,140,${po})`;
+                for (let i = 0; i < this.points.length - 1; i++) {
+                    const p1 = this.points[i], p2 = this.points[i + 1];
+                    const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+                    if (Math.sqrt((mx - cX) ** 2 + (my - cY) ** 2) > cr) { ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
+                }
+                ctx.shadowBlur = 0;
+                const pad = 0.25 + gi * 0.15;
+                ctx.fillStyle = `rgba(140,200,150,${pad})`;
+                this.points.forEach(p => {
+                    if (Math.sqrt((p.x - cX) ** 2 + (p.y - cY) ** 2) > cr) {
+                        const ps = this.width * 2.5;
+                        ctx.fillRect(p.x - ps/2, p.y - ps/2, ps, ps);
+                        ctx.fillStyle = 'rgba(10,22,40,0.6)'; ctx.beginPath(); ctx.arc(p.x, p.y, this.width * 0.8, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = `rgba(140,200,150,${pad})`;
+                    }
+                });
+            }
+        }
+        
+        class LightPulse {
+            constructor(path) { this.path = path; this.progress = Math.random(); this.speed = 0.002 + Math.random() * 0.003; this.size = 2 + Math.random() * 1.5; }
+            update() { this.progress += this.speed; if (this.progress > 1) this.progress = 0; }
+            draw() {
+                if (this.path.points.length < 2) return;
+                const t = this.path.points.length, ci = Math.floor(this.progress * (t - 1)), ni = Math.min(ci + 1, t - 1);
+                const lp = (this.progress * (t - 1)) - ci;
+                const c = this.path.points[ci], n = this.path.points[ni];
+                const x = c.x + (n.x - c.x) * lp, y = c.y + (n.y - c.y) * lp;
+                if (Math.sqrt((x - canvas.width/2) ** 2 + (y - canvas.height/2) ** 2) > 700) {
+                    ctx.fillStyle = 'rgba(120,220,140,0.7)'; ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(120,220,140,0.6)';
+                    ctx.beginPath(); ctx.arc(x, y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+                }
+            }
+        }
+        
+        const circuitPaths = [];
+        for (let i = 0; i < 150; i++) circuitPaths.push(new CircuitPath(circuitPaths));
+        const lightPulses = [];
+        circuitPaths.forEach(p => { const n = 1 + Math.floor(Math.random() * 2); for (let i = 0; i < n; i++) lightPulses.push(new LightPulse(p)); });
+        
+        function drawCircuits() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pulsePhase += 0.015;
+            const gi = Math.sin(pulsePhase) * 0.5 + 0.5;
+            circuitPaths.forEach(p => p.draw(gi));
+            lightPulses.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(drawCircuits);
+        }
+        drawCircuits();
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        
+        // ========== HAMBURGER MENU ==========
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        function toggleMenu() { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); navOverlay.classList.toggle('active'); }
+        hamburger.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+        
+        // ========== RAMP CANVAS ANIMATION ==========
+        const rampCanvas = document.getElementById('rampCanvas');
+        const rampCtx = rampCanvas.getContext('2d');
+        rampCanvas.width = rampCanvas.offsetWidth; rampCanvas.height = rampCanvas.offsetHeight;
+        class DataFlow {
+            constructor() { this.x = Math.random() * rampCanvas.width; this.y = Math.random() * rampCanvas.height; this.length = 20 + Math.random() * 40; this.speed = 1 + Math.random() * 2; this.angle = Math.random() * Math.PI * 2; this.color = ['#4A9EFF', '#06FFA5', '#FF6B9D'][Math.floor(Math.random() * 3)]; }
+            update() { this.x += Math.cos(this.angle) * this.speed; this.y += Math.sin(this.angle) * this.speed; if (this.x < -50 || this.x > rampCanvas.width + 50 || this.y < -50 || this.y > rampCanvas.height + 50) { this.x = Math.random() * rampCanvas.width; this.y = Math.random() * rampCanvas.height; } }
+            draw() { rampCtx.strokeStyle = this.color + '40'; rampCtx.lineWidth = 2; rampCtx.beginPath(); rampCtx.moveTo(this.x, this.y); rampCtx.lineTo(this.x - Math.cos(this.angle) * this.length, this.y - Math.sin(this.angle) * this.length); rampCtx.stroke(); rampCtx.fillStyle = this.color; rampCtx.beginPath(); rampCtx.arc(this.x, this.y, 3, 0, Math.PI * 2); rampCtx.fill(); }
+        }
+        const dataFlows = []; for (let i = 0; i < 30; i++) dataFlows.push(new DataFlow());
+        function animateRamp() { rampCtx.fillStyle = 'rgba(245,245,245,0.1)'; rampCtx.fillRect(0, 0, rampCanvas.width, rampCanvas.height); dataFlows.forEach(f => { f.update(); f.draw(); }); requestAnimationFrame(animateRamp); }
+        animateRamp();
+        
+        // ========== METRICS COUNTER ANIMATION ==========
+        function animateCounter(el, target, duration = 15000) {
+            const isDec = el.id === 'v2'; const start = performance.now();
+            function update(t) {
+                const elapsed = t - start, prog = Math.min(elapsed / duration, 1), cur = prog * target;
+                if (prog < 1) { el.textContent = isDec ? cur.toFixed(1) : Math.floor(cur); requestAnimationFrame(update); }
+                else { el.textContent = isDec ? target.toFixed(1) : target; }
+            }
+            requestAnimationFrame(update);
+        }
+        const metricsObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { animateCounter(document.getElementById('v1'), 124); animateCounter(document.getElementById('v2'), 1); metricsObs.unobserve(e.target); } });
+        }, { threshold: 0.5 });
+        const md = document.querySelector('.metrics-display');
+        if (md) metricsObs.observe(md);
+        
+        // ========== CAREERS ANIMATION ==========
+        const careersObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { const h = document.querySelector('.careers-heading'); const d = document.querySelector('.careers-description'); if (h) h.classList.add('animate-in'); if (d) d.classList.add('animate-in'); careersObs.unobserve(e.target); } });
+        }, { threshold: 0.3 });
+        const ct = document.querySelector('.careers-text');
+        if (ct) careersObs.observe(ct);
+    </script>
+
+</body></html>

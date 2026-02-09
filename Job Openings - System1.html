@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///Users/michael.sugarman/Downloads/system1-jobs.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Openings - System1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0a1628;color:white;overflow-x:hidden;}
+a{text-decoration:none;transition:all 0.3s;}
+
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:998;padding:18px 40px;display:flex;align-items:center;background:linear-gradient(180deg,rgba(10,22,40,0.95) 0%,rgba(10,22,40,0) 100%);transition:background 0.3s;}
+.top-bar.scrolled{background:rgba(10,22,40,0.97);backdrop-filter:blur(20px);box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+.top-bar-logo{display:flex;align-items:center;}
+.top-bar-logo img{height:32px;width:auto;}
+
+.hamburger{position:fixed;top:18px;right:24px;z-index:1001;cursor:pointer;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s;}
+.hamburger:hover{background:rgba(255,255,255,0.2);}
+.hamburger-lines{display:flex;flex-direction:column;gap:5px;}
+.hamburger-line{width:24px;height:2px;background:white;border-radius:2px;transition:all 0.3s;}
+.hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.active .hamburger-line:nth-child(2){opacity:0;}
+.hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);z-index:999;opacity:0;visibility:hidden;transition:all 0.4s;}
+.nav-overlay.active{opacity:1;visibility:visible;}
+.nav-menu{position:fixed;top:0;right:-420px;width:420px;height:100vh;background:rgba(10,22,40,0.95);backdrop-filter:blur(30px);z-index:1000;padding:90px 50px 50px;transition:right 0.5s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,255,255,0.1);overflow-y:auto;}
+.nav-menu.active{right:0;}
+.nav-menu ul{list-style:none;}
+.nav-menu li{margin-bottom:8px;opacity:0;transform:translateX(40px);transition:all 0.4s;}
+.nav-menu.active li{opacity:1;transform:translateX(0);}
+.nav-menu.active li:nth-child(1){transition-delay:0.08s;}.nav-menu.active li:nth-child(2){transition-delay:0.1s;}.nav-menu.active li:nth-child(3){transition-delay:0.12s;}.nav-menu.active li:nth-child(4){transition-delay:0.14s;}.nav-menu.active li:nth-child(5){transition-delay:0.16s;}.nav-menu.active li:nth-child(6){transition-delay:0.18s;}.nav-menu.active li:nth-child(7){transition-delay:0.2s;}.nav-menu.active li:nth-child(8){transition-delay:0.22s;}.nav-menu.active li:nth-child(9){transition-delay:0.24s;}.nav-menu.active li:nth-child(10){transition-delay:0.26s;}.nav-menu.active li:nth-child(11){transition-delay:0.28s;}.nav-menu.active li:nth-child(12){transition-delay:0.3s;}.nav-menu.active li:nth-child(13){transition-delay:0.32s;}.nav-menu.active li:nth-child(14){transition-delay:0.34s;}.nav-menu.active li:nth-child(15){transition-delay:0.36s;}
+.nav-section-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(74,175,225,0.5);padding:16px 0 8px;border-top:1px solid rgba(255,255,255,0.06);margin-top:8px;}
+.nav-menu li:first-child .nav-section-label{border-top:none;margin-top:0;padding-top:0;}
+.nav-menu a{color:rgba(255,255,255,0.7);font-size:1.25rem;font-weight:500;transition:all 0.3s;display:inline-block;padding:4px 0;}
+.nav-menu a:hover{color:#4AAFE1;transform:translateX(8px);}
+.nav-menu a.active-link{color:#4AAFE1;}
+
+.glow-title{font-weight:800;position:relative;display:inline-block;}
+.glow-title .glow-text{position:relative;z-index:2;background:linear-gradient(135deg,#fff 0%,#4AAFE1 50%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease-in-out infinite;}
+@keyframes shimmer{0%{background-position:0% center;}50%{background-position:100% center;}100%{background-position:0% center;}}
+.glow-title::after{content:attr(data-text);position:absolute;top:0;left:0;z-index:1;font-weight:800;color:#4AAFE1;filter:blur(18px);opacity:0.4;animation:glowPulse 3s ease-in-out infinite;pointer-events:none;}
+@keyframes glowPulse{0%,100%{opacity:0.25;filter:blur(18px);}50%{opacity:0.55;filter:blur(24px);}}
+.glow-dark .glow-text{background:linear-gradient(135deg,#0a1628 0%,#4AAFE1 50%,#0a1628 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.glow-dark::after{color:#4AAFE1;opacity:0.3;}
+
+.anim{opacity:0;transition:all 0.8s cubic-bezier(0.4,0,0.2,1);}
+.anim.visible{opacity:1;}
+.anim-up{transform:translateY(40px);}.anim-up.visible{transform:translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.hero{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;padding:120px 24px 80px;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg-image{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80') center center/cover no-repeat;opacity:0.4;transition:opacity 1s;}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,0.6) 0%,rgba(10,22,40,0.4) 30%,rgba(10,22,40,0.55) 60%,rgba(10,22,40,0.92) 100%);}
+.hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 25% 40%,rgba(74,175,225,0.12) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 60%,rgba(30,80,160,0.08) 0%,transparent 50%);animation:heroGrad 15s ease-in-out infinite alternate;}
+@keyframes heroGrad{0%{opacity:0.5;transform:scale(1);}100%{opacity:0.9;transform:scale(1.04);}}
+.hero-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(74,175,225,0.1),transparent);pointer-events:none;}
+.hero-line:nth-child(1){width:100%;top:30%;animation:lineDrift 20s linear infinite;}
+.hero-line:nth-child(2){width:70%;top:60%;left:15%;animation:lineDrift 24s linear infinite reverse;}
+.hero-line:nth-child(3){width:50%;top:80%;left:25%;animation:lineDrift 18s linear infinite;}
+@keyframes lineDrift{0%{transform:translateX(-5%);}50%{transform:translateX(5%);}100%{transform:translateX(-5%);}}
+#heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center;}
+.hero-content h1{font-size:clamp(2.8rem,6vw,4.2rem);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s ease-out 0.3s forwards;line-height:1.15;}
+.hero-content h1 .glow-text{background:linear-gradient(135deg,#fff 10%,#4AAFE1 45%,#aee4ff 55%,#fff 90%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:heroShimmer 5s ease-in-out infinite;}
+@keyframes heroShimmer{0%{background-position:0% center;}50%{background-position:100% center;}100%{background-position:0% center;}}
+.hero-content h1::after{font-size:clamp(2.8rem,6vw,4.2rem);}
+.hero-content p{font-size:1.2rem;line-height:1.8;color:rgba(255,255,255,0.8);max-width:650px;margin:0 auto;opacity:0;animation:fadeUp 0.8s ease-out 0.6s forwards;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,175,225,0.12);border:1px solid rgba(74,175,225,0.25);border-radius:50px;padding:8px 18px;font-size:0.8rem;font-weight:600;color:#4AAFE1;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;opacity:0;animation:fadeUp 0.8s ease-out 0.5s forwards;}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:#51cf66;animation:dotPulse 1.5s ease-in-out infinite;}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:0.4;}}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s ease-out 1.5s forwards;}
+.scroll-hint span{font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.35);}
+.scroll-arrow{width:18px;height:18px;border-right:2px solid rgba(255,255,255,0.25);border-bottom:2px solid rgba(255,255,255,0.25);transform:rotate(45deg);animation:scrollBounce 2s ease-in-out infinite;}
+@keyframes scrollBounce{0%,100%{transform:rotate(45deg) translate(0,0);opacity:0.3;}50%{transform:rotate(45deg) translate(5px,5px);opacity:0.8;}}
+
+.filters-section{padding:60px 24px 40px;position:relative;overflow:hidden;}
+.filters-bg{position:absolute;inset:0;background:#f5f7fa;z-index:0;}
+.filters-bg-pattern{position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,#4AAFE1 1px,transparent 0);background-size:40px 40px;}
+.filters-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.filters-bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.filter-select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") right 16px center/12px no-repeat;border:1px solid rgba(0,0,0,0.08);border-radius:12px;padding:14px 44px 14px 18px;font-size:0.9rem;color:#333;font-family:inherit;cursor:pointer;transition:all 0.3s;min-width:180px;}
+.filter-select:hover{border-color:rgba(74,175,225,0.4);}
+.filter-select:focus{outline:none;border-color:#4AAFE1;box-shadow:0 0 0 3px rgba(74,175,225,0.1);}
+.filter-search{flex:1;min-width:250px;background:white;border:1px solid rgba(0,0,0,0.08);border-radius:12px;padding:14px 18px;font-size:0.9rem;color:#333;font-family:inherit;transition:all 0.3s;}
+.filter-search:focus{outline:none;border-color:#4AAFE1;box-shadow:0 0 0 3px rgba(74,175,225,0.1);}
+.filter-search::placeholder{color:#aaa;}
+.filter-count{font-size:0.85rem;color:#777;margin-top:16px;}
+.filter-count strong{color:#1a7ab8;font-weight:700;}
+
+.jobs-section{padding:0 24px 100px;position:relative;overflow:hidden;}
+.jobs-bg{position:absolute;inset:0;background:#f5f7fa;z-index:0;}
+.jobs-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.jobs-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+.job-card{background:white;border-radius:16px;padding:0;border:1px solid rgba(0,0,0,0.05);position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);display:grid;grid-template-columns:1fr auto;align-items:center;}
+.job-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#4AAFE1,#1a6faa);transform:scaleY(0);transform-origin:top;transition:transform 0.5s ease;z-index:3;}
+.job-card:hover::before{transform:scaleY(1);}
+.job-card:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(74,175,225,0.12);border-color:rgba(74,175,225,0.2);}
+.job-card-body{padding:28px 32px;}
+.job-card h3{font-size:1.15rem;font-weight:700;color:#0a1628;margin-bottom:10px;transition:color 0.3s;}
+.job-card:hover h3{color:#1a7ab8;}
+.job-meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.job-tag{display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;color:#666;background:rgba(74,175,225,0.06);padding:5px 12px;border-radius:8px;}
+.job-tag svg{width:14px;height:14px;stroke:#4AAFE1;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.job-team{font-size:0.8rem;color:#4AAFE1;font-weight:600;background:rgba(74,175,225,0.08);padding:5px 12px;border-radius:8px;}
+.job-card-action{padding:28px 32px;display:flex;align-items:center;}
+.job-view-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4AAFE1,#1a6faa);color:white;padding:12px 24px;font-size:0.85rem;font-weight:600;border-radius:10px;transition:all 0.3s;white-space:nowrap;box-shadow:0 4px 16px rgba(74,175,225,0.2);}
+.job-view-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,175,225,0.3);color:white;gap:12px;}
+.job-view-btn::after{content:'\2192';transition:transform 0.3s;}
+.job-view-btn:hover::after{transform:translateX(3px);}
+
+.cta-section{position:relative;padding:100px 24px;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;z-index:0;}
+.cta-bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4;}
+.cta-bg-orb:nth-child(1){width:400px;height:400px;top:-10%;left:-5%;background:rgba(74,175,225,0.12);animation:ctaOrb 18s ease-in-out infinite alternate;}
+.cta-bg-orb:nth-child(2){width:300px;height:300px;bottom:-10%;right:-5%;background:rgba(30,80,160,0.1);animation:ctaOrb 22s ease-in-out infinite alternate-reverse;}
+@keyframes ctaOrb{0%{transform:translate(0,0) scale(1);}100%{transform:translate(30px,-20px) scale(1.15);}}
+.cta-inner{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;}
+.cta-inner h2{font-size:2.2rem;margin-bottom:16px;}
+.cta-inner p{font-size:1.1rem;line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#4AAFE1,#1a6faa);color:white;padding:16px 36px;font-size:1rem;font-weight:600;border-radius:12px;transition:all 0.3s;box-shadow:0 8px 24px rgba(74,175,225,0.25);}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(74,175,225,0.35);color:white;gap:14px;}
+.cta-btn::after{content:'\2192';transition:transform 0.3s;}
+.cta-btn:hover::after{transform:translateX(4px);}
+
+.perks-section{padding:80px 24px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0d1e33,#132b4a);}
+.perks-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.perks-header{text-align:center;margin-bottom:50px;}
+.perks-header h2{font-size:2rem;margin-bottom:10px;}
+.perks-header p{font-size:1rem;color:rgba(255,255,255,0.5);}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.perk-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:32px 24px;text-align:center;transition:all 0.4s;position:relative;overflow:hidden;}
+.perk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4AAFE1,#1a6faa);transform:scaleX(0);transform-origin:left;transition:transform 0.5s ease;}
+.perk-card:hover::before{transform:scaleX(1);}
+.perk-card:hover{background:rgba(255,255,255,0.07);transform:translateY(-6px);box-shadow:0 16px 50px rgba(74,175,225,0.12);border-color:rgba(74,175,225,0.25);}
+.perk-icon{font-size:2rem;margin-bottom:16px;}
+.perk-card h3{font-size:1rem;font-weight:700;margin-bottom:8px;color:white;}
+.perk-card p{font-size:0.85rem;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+.footer{background:#0a1628;border-top:1px solid rgba(255,255,255,0.06);padding:60px 24px 30px;}
+.footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:40px;}
+.footer-logo img{height:36px;width:auto;}
+.footer-social{display:flex;gap:16px;margin-top:20px;}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;}
+.footer-social a:hover{background:rgba(74,175,225,0.1);border-color:rgba(74,175,225,0.3);}
+.footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.footer-column h3{font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;color:rgba(255,255,255,0.9);}
+.footer-column ul{list-style:none;}
+.footer-column li{margin-bottom:12px;}
+.footer-column a{color:rgba(255,255,255,0.5);font-size:0.9rem;transition:color 0.3s;}
+.footer-column a:hover{color:#4AAFE1;}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:30px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;}
+.footer-bottom p{color:rgba(255,255,255,0.4);font-size:0.85rem;}
+
+.no-results{text-align:center;padding:60px 20px;display:none;}
+.no-results-icon{font-size:3rem;margin-bottom:16px;opacity:0.4;}
+.no-results h3{font-size:1.25rem;color:#333;margin-bottom:8px;}
+.no-results p{color:#888;font-size:0.95rem;}
+
+@media(max-width:1024px){.perks-grid{grid-template-columns:repeat(2,1fr);}.footer-links{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){.nav-menu{width:100%;right:-100%;}.footer-content{grid-template-columns:1fr;gap:40px;}.footer-links{grid-template-columns:1fr;}.top-bar{padding:14px 20px;}.filters-bar{flex-direction:column;}.filter-select,.filter-search{width:100%;min-width:auto;}.job-card{grid-template-columns:1fr;}.job-card-action{padding:0 32px 24px;justify-content:flex-start;}.perks-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="topBar">
+  <div class="top-bar-logo"><a href="file:///"><img src="./Job Openings - System1_files/SST_BIG.D-57306488.svg" alt="System1"></a></div>
+</div>
+
+<!-- NAV -->
+<div class="hamburger" id="hamburger"><div class="hamburger-lines"><div class="hamburger-line"></div><div class="hamburger-line"></div><div class="hamburger-line"></div></div></div>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-menu" id="navMenu">
+  <ul>
+    <li><div class="nav-section-label">Main</div></li>
+    <li><a href="file:///">Home</a></li>
+    <li><a href="file:///who-we-are">Who We Are</a></li>
+    <li><a href="file:///what-we-do">What We Do</a></li>
+    <li><div class="nav-section-label">Careers</div></li>
+    <li><a href="file:///careers">Work For System1</a></li>
+    <li><a href="file:///job-openings" class="active-link">Job Openings</a></li>
+    <li><div class="nav-section-label">Connect</div></li>
+    <li><a href="file:///partner">Partner With Us</a></li>
+    <li><a href="file:///advertisers">Advertisers</a></li>
+    <li><a href="file:///press">Press</a></li>
+    <li><a href="file:///blog">Blog</a></li>
+    <li><a href="file:///contact">Contact</a></li>
+    <li><div class="nav-section-label">Resources</div></li>
+    <li><a href="https://ir.system1.com/">Investors</a></li>
+    <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+    <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-image"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div>
+    <canvas id="heroCanvas" width="3440" height="1054"></canvas>
+  </div>
+  <div class="hero-content">
+    <h1 class="glow-title" data-text="Job Openings"><span class="glow-text">Job Openings</span></h1>
+    <p>Ready for your next big move? Our team might be the perfect place for you. Explore open roles and build the future with us.</p>
+  </div>
+  <div class="scroll-hint"><span>Explore Roles</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- FILTERS -->
+<section class="filters-section">
+  <div class="filters-bg"><div class="filters-bg-pattern"></div></div>
+  <div class="filters-inner anim anim-up visible">
+    <div class="filters-bar">
+      <input type="text" class="filter-search" id="searchInput" placeholder="Search positions...">
+      <select class="filter-select" id="locationFilter">
+        <option value="">All Locations</option>
+        <option value="Marina Del Rey, CA">Marina Del Rey, CA</option>
+        <option value="Bellevue, WA">Bellevue, WA</option>
+        <option value="Remote / Hybrid">Remote / Hybrid</option>
+      </select>
+      <select class="filter-select" id="teamFilter">
+        <option value="">All Teams</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Product">Product</option>
+        <option value="Growth">Growth</option>
+        <option value="People">People</option>
+      </select>
+      <select class="filter-select" id="typeFilter">
+        <option value="">All Work Types</option>
+        <option value="Full-time">Full-time</option>
+        <option value="Hybrid">Hybrid</option>
+      </select>
+    </div>
+    <p class="filter-count" id="filterCount"><strong id="jobCount">11</strong> open positions</p>
+  </div>
+</section>
+
+<!-- JOBS LIST -->
+<section class="jobs-section">
+  <div class="jobs-bg"></div>
+  <div class="jobs-inner">
+    <div class="jobs-grid" id="jobsGrid"><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0s;"><div class="job-card-body"><h3>Senior Frontend Software Engineer, MapQuest</h3><div class="job-meta"><span class="job-team">Engineering</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.06s;"><div class="job-card-body"><h3>Senior Backend Engineer, MapQuest B2B</h3><div class="job-meta"><span class="job-team">Engineering</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.12s;"><div class="job-card-body"><h3>Director of Engineering, Shopping/eCommerce</h3><div class="job-meta"><span class="job-team">Engineering</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bellevue, WA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Full-time</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.18s;"><div class="job-card-body"><h3>Lead Product Manager, AI Agents</h3><div class="job-meta"><span class="job-team">Product</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.24s;"><div class="job-card-body"><h3>Lead Growth Strategist, Startpage</h3><div class="job-meta"><span class="job-team">Growth</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.3s;"><div class="job-card-body"><h3>Senior Growth Strategist, AI Apps</h3><div class="job-meta"><span class="job-team">Growth</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.36s;"><div class="job-card-body"><h3>Senior Social Growth Strategist, MapQuest</h3><div class="job-meta"><span class="job-team">Growth</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.42s;"><div class="job-card-body"><h3>Full-Stack Growth Marketer</h3><div class="job-meta"><span class="job-team">Growth</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.48s;"><div class="job-card-body"><h3>Product Builder, Emerging Products</h3><div class="job-meta"><span class="job-team">Product</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Hybrid</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.54s;"><div class="job-card-body"><h3>Talent Acquisition Specialist</h3><div class="job-meta"><span class="job-team">People</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Full-time</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a><a href="file:///job-openings" class="job-card anim anim-up visible" style="transition-delay: 0.6s;"><div class="job-card-body"><h3>Human Resources Specialist</h3><div class="job-meta"><span class="job-team">People</span><span class="job-tag"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Marina Del Rey, CA</span><span class="job-tag"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg> Full-time</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div></a></div>
+    <div class="no-results" id="noResults" style="display: none;">
+      <div class="no-results-icon">🔎</div>
+      <h3>No jobs matched your filters</h3>
+      <p>Try adjusting your search or filter criteria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<section class="perks-section">
+  <div class="perks-inner">
+    <div class="perks-header anim anim-up">
+      <h2 class="glow-title" data-text="Why System1"><span class="glow-text">Why System1</span></h2>
+      <p>We go above and beyond for our team</p>
+    </div>
+    <div class="perks-grid">
+      <div class="perk-card anim anim-up"><div class="perk-icon">🎓</div><h3>Education Benefits</h3><p>Generous support for continuing education, courses &amp; certifications.</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon">⛰</div><h3>Work / Life Balance</h3><p>Flexible schedules and hybrid work so you can do your best.</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon">💖</div><h3>Health &amp; Wellness</h3><p>Comprehensive medical, dental, vision &amp; mental health resources.</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon">🏆</div><h3>Award-Winning Culture</h3><p>Recognized as a Best Place to Work in LA and Seattle.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"><div class="cta-bg-orb"></div><div class="cta-bg-orb"></div></div>
+  <div class="cta-inner anim anim-up">
+    <h2 class="glow-title" data-text="Don&#39;t see the right fit?"><span class="glow-text">Don't see the right fit?</span></h2>
+    <p>We're always looking for extraordinary people. Send us your resume and we'll keep you in mind for future opportunities.</p>
+    <a href="file:///contact" class="cta-btn">Contact Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="./Job Openings - System1_files/SST_BIG.D-57306488.svg" alt="System1"></div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/system1co/"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+        <a href="https://www.linkedin.com/company/system1co"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="file:///">Home</a></li>
+          <li><a href="file:///who-we-are">Who We Are</a></li>
+          <li><a href="file:///what-we-do">What We Do</a></li>
+          <li><a href="file:///blog">Blog</a></li>
+          <li><a href="file:///press">Press</a></li>
+          <li><a href="file:///contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Careers &amp; Partners</h3>
+        <ul>
+          <li><a href="file:///careers">Work For System1</a></li>
+          <li><a href="file:///job-openings">Job Openings</a></li>
+          <li><a href="file:///partner">Partner With Us</a></li>
+          <li><a href="file:///advertisers">Advertisers</a></li>
+          <li><a href="https://ir.system1.com/">Investors</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+          <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+          <li><a href="file:///advertisers">CMP</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>Copyright © 2026 System1. All Rights Reserved.</p></div>
+</footer>
+
+<script>
+const jobs=[
+  {title:"Senior Frontend Software Engineer, MapQuest",team:"Engineering",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Senior Backend Engineer, MapQuest B2B",team:"Engineering",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Director of Engineering, Shopping/eCommerce",team:"Engineering",location:"Bellevue, WA",type:"Full-time",url:"/job-openings"},
+  {title:"Lead Product Manager, AI Agents",team:"Product",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Lead Growth Strategist, Startpage",team:"Growth",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Senior Growth Strategist, AI Apps",team:"Growth",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Senior Social Growth Strategist, MapQuest",team:"Growth",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Full-Stack Growth Marketer",team:"Growth",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Product Builder, Emerging Products",team:"Product",location:"Marina Del Rey, CA",type:"Hybrid",url:"/job-openings"},
+  {title:"Talent Acquisition Specialist",team:"People",location:"Marina Del Rey, CA",type:"Full-time",url:"/job-openings"},
+  {title:"Human Resources Specialist",team:"People",location:"Marina Del Rey, CA",type:"Full-time",url:"/job-openings"},
+];
+
+const grid=document.getElementById('jobsGrid'),noRes=document.getElementById('noResults'),countEl=document.getElementById('jobCount');
+const searchIn=document.getElementById('searchInput'),locF=document.getElementById('locationFilter'),teamF=document.getElementById('teamFilter'),typeF=document.getElementById('typeFilter');
+const locSvg=`<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const typeSvg=`<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`;
+
+function render(){
+  const q=searchIn.value.toLowerCase(),loc=locF.value,team=teamF.value,typ=typeF.value;
+  const filtered=jobs.filter(j=>{
+    if(q&&!j.title.toLowerCase().includes(q)&&!j.team.toLowerCase().includes(q))return false;
+    if(loc){if(loc==='Remote / Hybrid'&&j.type!=='Hybrid')return false;if(loc!=='Remote / Hybrid'&&j.location!==loc)return false;}
+    if(team&&j.team!==team)return false;
+    if(typ&&j.type!==typ)return false;
+    return true;
+  });
+  grid.innerHTML='';
+  if(!filtered.length){noRes.style.display='block';countEl.textContent='0';return;}
+  noRes.style.display='none';countEl.textContent=filtered.length;
+  filtered.forEach((j,i)=>{
+    const el=document.createElement('a');el.href=j.url;el.className='job-card anim anim-up';el.style.transitionDelay=(i*0.06)+'s';
+    el.innerHTML=`<div class="job-card-body"><h3>${j.title}</h3><div class="job-meta"><span class="job-team">${j.team}</span><span class="job-tag">${locSvg} ${j.location}</span><span class="job-tag">${typeSvg} ${j.type}</span></div></div><div class="job-card-action"><span class="job-view-btn">View Role</span></div>`;
+    grid.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('visible')));
+  });
+}
+render();
+searchIn.addEventListener('input',render);locF.addEventListener('change',render);teamF.addEventListener('change',render);typeF.addEventListener('change',render);
+
+const hamburger=document.getElementById('hamburger'),navMenu=document.getElementById('navMenu'),navOverlay=document.getElementById('navOverlay');
+const toggle=()=>{hamburger.classList.toggle('active');navMenu.classList.toggle('active');navOverlay.classList.toggle('active');};
+hamburger.addEventListener('click',toggle);navOverlay.addEventListener('click',toggle);
+
+window.addEventListener('scroll',()=>{document.getElementById('topBar').classList.toggle('scrolled',window.scrollY>50);});
+
+const cv=document.getElementById('heroCanvas'),ctx=cv.getContext('2d');
+let w,h,pts=[];
+function resize(){const hero=document.querySelector('.hero');w=cv.width=hero.offsetWidth;h=cv.height=hero.offsetHeight;}
+resize();window.addEventListener('resize',resize);
+class Pt{
+  constructor(){this.reset();}
+  reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.s=Math.random()*1.8+0.4;this.vx=(Math.random()-0.5)*0.25;this.vy=(Math.random()-0.5)*0.25;this.o=Math.random()*0.4+0.05;this.p=Math.random()*Math.PI*2;}
+  update(){this.x+=this.vx;this.y+=this.vy;this.p+=0.015;if(this.x<0||this.x>w||this.y<0||this.y>h)this.reset();}
+  draw(){const o=this.o*(0.6+Math.sin(this.p)*0.4);ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(74,175,225,${o})`;ctx.fill();ctx.beginPath();ctx.arc(this.x,this.y,this.s*3,0,Math.PI*2);ctx.fillStyle=`rgba(74,175,225,${o*0.12})`;ctx.fill();}
+}
+for(let i=0;i<45;i++)pts.push(new Pt());
+let mouse={x:-1e3,y:-1e3};
+document.querySelector('.hero').addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+document.querySelector('.hero').addEventListener('mouseleave',()=>{mouse.x=-1e3;mouse.y=-1e3;});
+function animLoop(){
+  ctx.clearRect(0,0,w,h);
+  pts.forEach(p=>{p.update();const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){const f=(150-d)/150*0.5;p.x-=dx*f*0.02;p.y-=dy*f*0.02;}p.draw();});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(74,175,225,${0.06*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke();}}
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+window.addEventListener('scroll',()=>{const sy=window.scrollY,hero=document.querySelector('.hero');if(sy<hero.offsetHeight){const c=document.querySelector('.hero-content');c.style.transform=`translateY(${sy*0.25}px)`;c.style.opacity=1-sy/(hero.offsetHeight*0.9);document.querySelector('.scroll-hint').style.opacity=Math.max(0,1-sy/200);}});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+const gridObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.perk-card').forEach((c,i)=>{c.style.transitionDelay=(i*0.12)+'s';setTimeout(()=>c.classList.add('visible'),10);});gridObs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.perks-grid').forEach(el=>gridObs.observe(el));
+</script>
+
+
+</body></html>

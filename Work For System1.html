@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///Users/michael.sugarman/Downloads/system1-careers%20(3).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work For System1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a1628;color:white;overflow-x:hidden;}
+a{text-decoration:none;transition:all 0.3s;}
+
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:998;padding:18px 40px;display:flex;align-items:center;background:linear-gradient(180deg,rgba(10,22,40,0.95) 0%,rgba(10,22,40,0) 100%);transition:background 0.3s;}
+.top-bar.scrolled{background:rgba(10,22,40,0.97);backdrop-filter:blur(20px);box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+.top-bar-logo img{height:32px;width:auto;}
+
+.hamburger{position:fixed;top:18px;right:24px;z-index:1001;cursor:pointer;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s;}
+.hamburger:hover{background:rgba(255,255,255,0.2);}
+.hamburger-lines{display:flex;flex-direction:column;gap:5px;}
+.hamburger-line{width:24px;height:2px;background:white;border-radius:2px;transition:all 0.3s;}
+.hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.active .hamburger-line:nth-child(2){opacity:0;}
+.hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);z-index:999;opacity:0;visibility:hidden;transition:all 0.4s;}
+.nav-overlay.active{opacity:1;visibility:visible;}
+.nav-menu{position:fixed;top:0;right:-420px;width:420px;height:100vh;background:rgba(10,22,40,0.95);backdrop-filter:blur(30px);z-index:1000;padding:90px 50px 50px;transition:right 0.5s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,255,255,0.1);overflow-y:auto;}
+.nav-menu.active{right:0;}
+.nav-menu ul{list-style:none;}
+.nav-menu li{margin-bottom:8px;opacity:0;transform:translateX(40px);transition:all 0.4s;}
+.nav-menu.active li{opacity:1;transform:translateX(0);}
+.nav-menu.active li:nth-child(1){transition-delay:0.08s;}.nav-menu.active li:nth-child(2){transition-delay:0.1s;}.nav-menu.active li:nth-child(3){transition-delay:0.12s;}.nav-menu.active li:nth-child(4){transition-delay:0.14s;}.nav-menu.active li:nth-child(5){transition-delay:0.16s;}.nav-menu.active li:nth-child(6){transition-delay:0.18s;}.nav-menu.active li:nth-child(7){transition-delay:0.2s;}.nav-menu.active li:nth-child(8){transition-delay:0.22s;}.nav-menu.active li:nth-child(9){transition-delay:0.24s;}.nav-menu.active li:nth-child(10){transition-delay:0.26s;}.nav-menu.active li:nth-child(11){transition-delay:0.28s;}.nav-menu.active li:nth-child(12){transition-delay:0.3s;}.nav-menu.active li:nth-child(13){transition-delay:0.32s;}.nav-menu.active li:nth-child(14){transition-delay:0.34s;}.nav-menu.active li:nth-child(15){transition-delay:0.36s;}
+.nav-section-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(74,175,225,0.5);padding:16px 0 8px;border-top:1px solid rgba(255,255,255,0.06);margin-top:8px;}
+.nav-menu li:first-child .nav-section-label{border-top:none;margin-top:0;padding-top:0;}
+.nav-menu a{color:rgba(255,255,255,0.7);font-size:1.25rem;font-weight:500;transition:all 0.3s;display:inline-block;padding:4px 0;}
+.nav-menu a:hover{color:#4AAFE1;transform:translateX(8px);}
+.nav-menu a.active-link{color:#4AAFE1;}
+
+.glow-title{font-weight:800;position:relative;display:inline-block;}
+.glow-title .glow-text{position:relative;z-index:2;background:linear-gradient(135deg,#fff 0%,#4AAFE1 50%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease-in-out infinite;}
+@keyframes shimmer{0%{background-position:0% center;}50%{background-position:100% center;}100%{background-position:0% center;}}
+.glow-title::after{content:attr(data-text);position:absolute;top:0;left:0;z-index:1;font-weight:800;color:#4AAFE1;filter:blur(18px);opacity:0.4;animation:glowPulse 3s ease-in-out infinite;pointer-events:none;}
+@keyframes glowPulse{0%,100%{opacity:0.25;filter:blur(18px);}50%{opacity:0.55;filter:blur(24px);}}
+.glow-dark .glow-text{background:linear-gradient(135deg,#0a1628 0%,#4AAFE1 50%,#0a1628 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.glow-dark::after{color:#4AAFE1;opacity:0.3;}
+
+.anim{opacity:0;transition:all 0.8s cubic-bezier(0.4,0,0.2,1);}
+.anim.visible{opacity:1;}
+.anim-up{transform:translateY(40px);}.anim-up.visible{transform:translateY(0);}
+.anim-left{transform:translateX(-60px);}.anim-left.visible{transform:translateX(0);}
+.anim-right{transform:translateX(60px);}.anim-right.visible{transform:translateX(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 24px 80px;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg-image{position:absolute;inset:0;background:url('https://cdn.system1.com/s1c/media/2024/05/01180200/Lila_2-1024x576.png') center center/cover no-repeat;opacity:0.25;transition:opacity 1s;}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,0.7) 0%,rgba(10,22,40,0.4) 30%,rgba(10,22,40,0.6) 60%,rgba(10,22,40,0.95) 100%);}
+.hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 25% 40%,rgba(74,175,225,0.12) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 60%,rgba(30,80,160,0.08) 0%,transparent 50%);animation:heroGrad 15s ease-in-out infinite alternate;}
+@keyframes heroGrad{0%{opacity:0.5;transform:scale(1);}100%{opacity:0.9;transform:scale(1.04);}}
+.hero-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(74,175,225,0.1),transparent);pointer-events:none;}
+.hero-line:nth-child(1){width:100%;top:30%;animation:lineDrift 20s linear infinite;}
+.hero-line:nth-child(2){width:70%;top:60%;left:15%;animation:lineDrift 24s linear infinite reverse;}
+.hero-line:nth-child(3){width:50%;top:80%;left:25%;animation:lineDrift 18s linear infinite;}
+@keyframes lineDrift{0%{transform:translateX(-5%);}50%{transform:translateX(5%);}100%{transform:translateX(-5%);}}
+#heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,175,225,0.12);border:1px solid rgba(74,175,225,0.25);border-radius:50px;padding:8px 18px;font-size:0.8rem;font-weight:600;color:#4AAFE1;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;opacity:0;animation:fadeUp 0.8s ease-out 0.3s forwards;}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:#51cf66;animation:dotPulse 1.5s ease-in-out infinite;}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:0.4;}}
+.hero-content h1{font-size:clamp(3.2rem,7vw,5.5rem);margin-bottom:28px;opacity:0;animation:fadeUp 0.8s ease-out 0.5s forwards;line-height:1.1;}
+.hero-content h1 .glow-text{background:linear-gradient(135deg,#fff 10%,#4AAFE1 45%,#aee4ff 55%,#fff 90%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:heroShimmer 5s ease-in-out infinite;}
+@keyframes heroShimmer{0%{background-position:0% center;}50%{background-position:100% center;}100%{background-position:0% center;}}
+.hero-content h1::after{font-size:clamp(3.2rem,7vw,5.5rem);}
+.hero-title-wrap{animation:heroBreathe 4s ease-in-out 1.3s infinite;}
+@keyframes heroBreathe{0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px rgba(74,175,225,0.3));}50%{transform:scale(1.03);filter:drop-shadow(0 0 40px rgba(74,175,225,0.6));}}
+.hero-content p{font-size:1.2rem;line-height:1.8;color:rgba(255,255,255,0.8);max-width:680px;margin:0 auto 36px;opacity:0;animation:fadeUp 0.8s ease-out 0.7s forwards;}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:white;color:#0a1628;border:2px solid white;padding:16px 40px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s;text-transform:uppercase;letter-spacing:1px;opacity:0;animation:fadeUp 0.8s ease-out 0.9s forwards;}
+.hero-cta:hover{background:transparent;color:white;}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s ease-out 1.5s forwards;}
+.scroll-hint span{font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.35);}
+.scroll-arrow{width:18px;height:18px;border-right:2px solid rgba(255,255,255,0.25);border-bottom:2px solid rgba(255,255,255,0.25);transform:rotate(45deg);animation:scrollBounce 2s ease-in-out infinite;}
+@keyframes scrollBounce{0%,100%{transform:rotate(45deg) translate(0,0);opacity:0.3;}50%{transform:rotate(45deg) translate(5px,5px);opacity:0.8;}}
+
+.stats-section{padding:80px 24px;background:#f5f7fa;position:relative;overflow:hidden;}
+.stats-bg-pattern{position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,#4AAFE1 1px,transparent 0);background-size:40px 40px;}
+.stats-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;display:flex;justify-content:center;gap:60px;flex-wrap:wrap;}
+.stat-item{text-align:center;}
+.stat-num{font-size:3.5rem;font-weight:900;line-height:1;}
+.stat-num.blue{color:#4AAFE1;}.stat-num.green{color:#06FFA5;}.stat-num.pink{color:#FF6B9D;}.stat-num.cyan{color:#00B4D8;}
+.stat-label{font-size:0.9rem;color:#555;margin-top:8px;font-weight:500;}
+
+.values-section{padding:100px 24px;background:#0a1628;position:relative;overflow:hidden;}
+.values-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+.values-header{text-align:center;margin-bottom:60px;}
+.values-header h2{font-size:2.5rem;margin-bottom:12px;}
+.values-header p{font-size:1.1rem;color:rgba(255,255,255,0.6);max-width:600px;margin:0 auto;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.value-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);position:relative;}
+.value-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform 0.5s ease;z-index:3;}
+.value-card:nth-child(1)::before,.value-card:nth-child(4)::before{background:linear-gradient(90deg,#4AAFE1,#1a6faa);}
+.value-card:nth-child(2)::before,.value-card:nth-child(5)::before{background:linear-gradient(90deg,#06FFA5,#00B4D8);}
+.value-card:nth-child(3)::before,.value-card:nth-child(6)::before{background:linear-gradient(90deg,#FF6B9D,#C9184A);}
+.value-card:hover::before{transform:scaleX(1);}
+.value-card:hover{background:rgba(255,255,255,0.07);transform:translateY(-6px);box-shadow:0 16px 50px rgba(74,175,225,0.12);border-color:rgba(74,175,225,0.25);}
+.value-card img{width:100%;height:200px;object-fit:cover;display:block;}
+.value-card-body{padding:28px;}
+.value-card h3{font-size:1.15rem;font-weight:700;color:white;margin-bottom:10px;}
+.value-card p{font-size:0.95rem;line-height:1.7;color:rgba(255,255,255,0.6);}
+.value-tag{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:8px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;background:rgba(74,175,225,0.1);color:#4AAFE1;}
+
+.perks-section{padding:100px 24px;background:#f5f7fa;position:relative;overflow:hidden;}
+.perks-bg-pattern{position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(circle at 1px 1px,#4AAFE1 1px,transparent 0);background-size:40px 40px;}
+.perks-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.perks-header{text-align:center;margin-bottom:60px;}
+.perks-header h2{font-size:2.5rem;margin-bottom:12px;}
+.perks-header p{font-size:1.1rem;color:#555;max-width:600px;margin:0 auto;}
+.perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.perk-card{background:white;border-radius:16px;padding:36px 28px;border:1px solid rgba(0,0,0,0.05);position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);text-align:center;}
+.perk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform 0.5s ease;}
+.perk-card:nth-child(3n+1)::before{background:linear-gradient(90deg,#4AAFE1,#1a6faa);}
+.perk-card:nth-child(3n+2)::before{background:linear-gradient(90deg,#06FFA5,#00B4D8);}
+.perk-card:nth-child(3n)::before{background:linear-gradient(90deg,#FF6B9D,#C9184A);}
+.perk-card:hover::before{transform:scaleX(1);}
+.perk-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px rgba(74,175,225,0.1);border-color:rgba(74,175,225,0.2);}
+.perk-icon{width:64px;height:64px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:2px solid rgba(74,175,225,0.2);transition:border-color 0.3s;}
+.perk-icon img{width:100%;height:100%;object-fit:cover;}
+.perk-card:hover .perk-icon{border-color:rgba(74,175,225,0.5);}
+.perk-card h3{font-size:1rem;font-weight:700;color:#0a1628;margin-bottom:6px;}
+.perk-card p{font-size:0.85rem;color:#777;line-height:1.5;}
+
+.more-section{padding:100px 24px;background:linear-gradient(135deg,#0d1e33,#132b4a);position:relative;overflow:hidden;}
+.more-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.more-header{text-align:center;margin-bottom:50px;}
+.more-header h2{font-size:2rem;margin-bottom:10px;}
+.more-header p{font-size:1rem;color:rgba(255,255,255,0.5);}
+.more-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}
+.more-card{width:300px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);position:relative;}
+.more-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;z-index:3;transform:scaleX(0);transform-origin:left;transition:transform 0.5s ease;}
+.more-card:nth-child(odd)::before{background:linear-gradient(90deg,#4AAFE1,#06FFA5);}
+.more-card:nth-child(even)::before{background:linear-gradient(90deg,#06FFA5,#4AAFE1);}
+.more-card:hover::before{transform:scaleX(1);}
+.more-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-8px);box-shadow:0 20px 50px rgba(74,175,225,0.15);border-color:rgba(74,175,225,0.3);}
+.more-card-img{width:100%;height:140px;object-fit:cover;display:block;transition:transform 0.5s;filter:brightness(0.8);}
+.more-card:hover .more-card-img{transform:scale(1.05);filter:brightness(1);}
+.more-card-body{padding:20px 24px;display:flex;align-items:center;gap:14px;}
+.more-check{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4AAFE1,#1a6faa);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(74,175,225,0.25);}
+.more-card-body span{font-size:1rem;font-weight:600;color:rgba(255,255,255,0.9);}
+
+.cta-section{position:relative;padding:100px 24px;overflow:hidden;background:#0a1628;}
+.cta-bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4;}
+.cta-bg-orb:nth-child(1){width:400px;height:400px;top:-10%;left:-5%;background:rgba(74,175,225,0.12);animation:ctaOrb 18s ease-in-out infinite alternate;}
+.cta-bg-orb:nth-child(2){width:300px;height:300px;bottom:-10%;right:-5%;background:rgba(30,80,160,0.1);animation:ctaOrb 22s ease-in-out infinite alternate-reverse;}
+@keyframes ctaOrb{0%{transform:translate(0,0) scale(1);}100%{transform:translate(30px,-20px) scale(1.15);}}
+.cta-inner{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;}
+.cta-inner h2{font-size:2.5rem;margin-bottom:16px;}
+.cta-inner p{font-size:1.1rem;line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#4AAFE1,#1a6faa);color:white;padding:16px 36px;font-size:1rem;font-weight:600;border-radius:12px;transition:all 0.3s;box-shadow:0 8px 24px rgba(74,175,225,0.25);}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(74,175,225,0.35);color:white;gap:14px;}
+.cta-btn::after{content:'\2192';transition:transform 0.3s;}
+.cta-btn:hover::after{transform:translateX(4px);}
+
+.footer{background:#0a1628;border-top:1px solid rgba(255,255,255,0.06);padding:60px 24px 30px;}
+.footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:40px;}
+.footer-logo img{height:36px;width:auto;}
+.footer-social{display:flex;gap:16px;margin-top:20px;}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;}
+.footer-social a:hover{background:rgba(74,175,225,0.1);border-color:rgba(74,175,225,0.3);}
+.footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.footer-column h3{font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;color:rgba(255,255,255,0.9);}
+.footer-column ul{list-style:none;}
+.footer-column li{margin-bottom:12px;}
+.footer-column a{color:rgba(255,255,255,0.5);font-size:0.9rem;transition:color 0.3s;}
+.footer-column a:hover{color:#4AAFE1;}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:30px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;}
+.footer-bottom p{color:rgba(255,255,255,0.4);font-size:0.85rem;}
+
+@media(max-width:1024px){.values-grid{grid-template-columns:repeat(2,1fr);}.perks-grid{grid-template-columns:repeat(2,1fr);}.stats-inner{gap:40px;}.footer-links{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){.nav-menu{width:100%;right:-100%;}.values-grid,.perks-grid{grid-template-columns:1fr;}.stats-inner{flex-direction:column;align-items:center;gap:30px;}.footer-content{grid-template-columns:1fr;gap:40px;}.footer-links{grid-template-columns:1fr;}.top-bar{padding:14px 20px;}.hero-content h1{font-size:clamp(2.5rem,8vw,4rem);}.hero-content h1::after{font-size:clamp(2.5rem,8vw,4rem);}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar scrolled" id="topBar">
+  <div class="top-bar-logo"><a href="file:///"><img src="./Work For System1_files/SST_BIG.D-57306488.svg" alt="System1"></a></div>
+</div>
+
+<!-- NAV -->
+<div class="hamburger" id="hamburger"><div class="hamburger-lines"><div class="hamburger-line"></div><div class="hamburger-line"></div><div class="hamburger-line"></div></div></div>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-menu" id="navMenu">
+  <ul>
+    <li><div class="nav-section-label">Main</div></li>
+    <li><a href="file:///">Home</a></li>
+    <li><a href="file:///who-we-are">Who We Are</a></li>
+    <li><a href="file:///what-we-do">What We Do</a></li>
+    <li><div class="nav-section-label">Careers</div></li>
+    <li><a href="file:///careers" class="active-link">Work For System1</a></li>
+    <li><a href="file:///job-openings">Job Openings</a></li>
+    <li><div class="nav-section-label">Connect</div></li>
+    <li><a href="file:///partner">Partner With Us</a></li>
+    <li><a href="file:///advertisers">Advertisers</a></li>
+    <li><a href="file:///press">Press</a></li>
+    <li><a href="file:///blog">Blog</a></li>
+    <li><a href="file:///contact">Contact</a></li>
+    <li><div class="nav-section-label">Resources</div></li>
+    <li><a href="https://ir.system1.com/">Investors</a></li>
+    <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+    <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-image"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div>
+    <canvas id="heroCanvas" width="3440" height="1318"></canvas>
+  </div>
+  <div class="hero-content" style="transform: translateY(88.75px); opacity: 0.700725;">
+    <div class="hero-badge"><span></span> We're Hiring</div>
+    <div class="hero-title-wrap">
+      <h1 class="glow-title" data-text="Work For System1"><span class="glow-text">Work For System1</span></h1>
+    </div>
+    <p>We have big ideas, a growth mindset, ambitious goals, and we're looking for extraordinary people who share our passion. Become a System1'er!</p>
+    <a href="file:///job-openings" class="hero-cta">View Job Openings</a>
+  </div>
+  <div class="scroll-hint" style="opacity: 0;"><span>Explore</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-bg-pattern"></div>
+  <div class="stats-inner">
+    <div class="stat-item anim anim-up visible"><div class="stat-num blue" data-target="200" data-suffix="+">200+</div><div class="stat-label">Team Members &amp; Growing</div></div>
+    <div class="stat-item anim anim-up visible" style="transition-delay:0.1s"><div class="stat-num green" data-target="6" data-suffix="">6</div><div class="stat-label">Core Values</div></div>
+    <div class="stat-item anim anim-up visible" style="transition-delay:0.2s"><div class="stat-num pink" data-target="15" data-suffix="+">15+</div><div class="stat-label">Beloved Brands</div></div>
+    <div class="stat-item anim anim-up visible" style="transition-delay:0.3s"><div class="stat-num cyan" data-target="1" data-suffix="%">1%</div><div class="stat-label">Better Every Day</div></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="values-inner">
+    <div class="values-header anim anim-up">
+      <h2 class="glow-title" data-text="Our Values"><span class="glow-text">Our Values</span></h2>
+      <p>These aren't just words on a wall — they're the principles we live and work by every day.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card anim anim-up" style="transition-delay:0.05s">
+        <img src="./Work For System1_files/All-Hands-2024-2024-10-15T162901.814-1024x576.png" alt="System1 supports you">
+        <div class="value-card-body">
+          <h3>System1 Supports You</h3>
+          <p>Whether this means providing a challenging job as part of your long-term career, maintaining work/life balance, or continuing your education — we want to support you.</p>
+          <div class="value-tag">Growth &amp; Support</div>
+        </div>
+      </div>
+      <div class="value-card anim anim-up" style="transition-delay:0.12s">
+        <img src="./Work For System1_files/S1-office-4.png" alt="Everyone is on the same team">
+        <div class="value-card-body">
+          <h3>Everyone Is on the Same Team</h3>
+          <p>Our co-workers are our teammates. We may disagree, but we do it openly and respectfully. When we win, we win together.</p>
+          <div class="value-tag">Teamwork</div>
+        </div>
+      </div>
+      <div class="value-card anim anim-up" style="transition-delay:0.19s">
+        <img src="./Work For System1_files/S1-group-pics_2.11.1.png" alt="Be yourself">
+        <div class="value-card-body">
+          <h3>Be Yourself</h3>
+          <p>Different backgrounds, experiences and points of view make us stronger. We champion an environment where everyone is genuinely seen, heard and respected.</p>
+          <div class="value-tag">Diversity &amp; Inclusion</div>
+        </div>
+      </div>
+      <div class="value-card anim anim-up" style="transition-delay:0.26s">
+        <img src="./Work For System1_files/Hackathon-2023-64.png" alt="Own it">
+        <div class="value-card-body">
+          <h3>Own It</h3>
+          <p>We don't provide boxes for you to think in. We encourage individual responsibility, creative innovation, and the drive to get results.</p>
+          <div class="value-tag">Ownership</div>
+        </div>
+      </div>
+      <div class="value-card anim anim-up" style="transition-delay:0.33s">
+        <img src="./Work For System1_files/final-group-picture_20.2.1.png" alt="Make an impact">
+        <div class="value-card-body">
+          <h3>Make an Impact</h3>
+          <p>Being of service to others is in our DNA. We contribute our expertise, time and money to causes we care about in our communities.</p>
+          <div class="value-tag">Community</div>
+        </div>
+      </div>
+      <div class="value-card anim anim-up" style="transition-delay:0.4s">
+        <img src="./Work For System1_files/Welcome-1.png" alt="1% better every day">
+        <div class="value-card-body">
+          <h3>1% Better Every Day</h3>
+          <p>We strive to always improve every single day — our technology, our business, our community, ourselves.</p>
+          <div class="value-tag">Continuous Improvement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<section class="perks-section">
+  <div class="perks-bg-pattern"></div>
+  <div class="perks-inner">
+    <div class="perks-header anim anim-up">
+      <h2 class="glow-title glow-dark" data-text="Great Perks? Of Course."><span class="glow-text">Great Perks? Of Course.</span></h2>
+      <p>We go above and beyond to make sure our team members have what they need to be healthy, happy and balanced.</p>
+    </div>
+    <div class="perks-grid" id="perksGrid">
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1579621970563-ebec7560ff3e" alt="Compensation"></div><h3>Great Compensation</h3><p>Competitive salaries &amp; performance rewards</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1611974789855-9c2a0a7236a3" alt="401k"></div><h3>401k with Match</h3><p>Company-matched retirement contributions</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1505751172876-fa1923c5c528" alt="Benefits"></div><h3>Excellent Benefits</h3><p>Medical, dental, vision &amp; mental health</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1532629345422-7515f3d16bb6" alt="Charity"></div><h3>Charitable Gift Matching</h3><p>Double your impact when you give</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1497633762265-9d179a990aa6" alt="Education"></div><h3>Education Subsidy</h3><p>Invest in your growth &amp; learning</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1521791136064-7986c2920216" alt="Referral"></div><h3>Referral Bonus</h3><p>Help us find great people, earn rewards</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1530103862676-de8c9debad1d" alt="Events"></div><h3>In-Office Events</h3><p>Team celebrations &amp; social gatherings</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1504674900247-0877df9cc836" alt="Food"></div><h3>Catered Lunches &amp; Snacks</h3><p>Fuel your best work, on us</p></div>
+      <div class="perk-card anim anim-up"><div class="perk-icon"><img src="./Work For System1_files/photo-1534438327276-14e5300c3a48" alt="Fitness"></div><h3>Weekly Workouts</h3><p>Stay active with team fitness sessions</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE REASONS -->
+<section class="more-section">
+  <div class="more-inner">
+    <div class="more-header anim anim-up">
+      <h2 class="glow-title" data-text="More Reasons to Join"><span class="glow-text">More Reasons to Join</span></h2>
+      <p>There's always something happening at System1</p>
+    </div>
+    <div class="more-grid" id="moreGrid">
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1522071820081-009f0129c71c" alt="ERG"><div class="more-card-body"><div class="more-check">✔</div><span>Employee Resource Groups</span></div></div>
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1559027615-cd4628902d4a" alt="Volunteer"><div class="more-card-body"><div class="more-check">✔</div><span>Volunteer Opportunities</span></div></div>
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1524178232363-1fb2b075b655" alt="Lunch &amp; Learn"><div class="more-card-body"><div class="more-check">✔</div><span>Lunch &amp; Learns</span></div></div>
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1501504905252-473c47e087f8" alt="LinkedIn Learning"><div class="more-card-body"><div class="more-check">✔</div><span>Access to LinkedIn Learning</span></div></div>
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1511795409834-ef04bbd61622" alt="Team Events"><div class="more-card-body"><div class="more-check">✔</div><span>Monthly All-Team Events</span></div></div>
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1528605248644-14dd04022da1" alt="Team Building"><div class="more-card-body"><div class="more-check">✔</div><span>Team Building Events</span></div></div>
+      <div class="more-card anim anim-up"><img class="more-card-img" src="./Work For System1_files/photo-1504384764586-bb4cdc1707b0" alt="Hackathons"><div class="more-card-body"><div class="more-check">✔</div><span>Hackathons</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-orb"></div><div class="cta-bg-orb"></div>
+  <div class="cta-inner anim anim-up">
+    <h2 class="glow-title" data-text="Ready to become a System1&#39;er?"><span class="glow-text">Ready to become a System1'er?</span></h2>
+    <p>Explore open roles and find where you fit. We're looking for extraordinary people who share our passion.</p>
+    <a href="file:///job-openings" class="cta-btn">View Job Openings</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="./Work For System1_files/SST_BIG.D-57306488.svg" alt="System1"></div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/system1co/"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+        <a href="https://www.linkedin.com/company/system1co"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="file:///">Home</a></li>
+          <li><a href="file:///who-we-are">Who We Are</a></li>
+          <li><a href="file:///what-we-do">What We Do</a></li>
+          <li><a href="file:///blog">Blog</a></li>
+          <li><a href="file:///press">Press</a></li>
+          <li><a href="file:///contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Careers &amp; Partners</h3>
+        <ul>
+          <li><a href="file:///careers">Work For System1</a></li>
+          <li><a href="file:///job-openings">Job Openings</a></li>
+          <li><a href="file:///partner">Partner With Us</a></li>
+          <li><a href="file:///advertisers">Advertisers</a></li>
+          <li><a href="https://ir.system1.com/">Investors</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="file:///terms/privacy-policy">Privacy Policy</a></li>
+          <li><a href="file:///terms/terms-of-use">Terms of Use</a></li>
+          <li><a href="file:///advertisers">CMP</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>Copyright © 2026 System1. All Rights Reserved.</p></div>
+</footer>
+
+<script>
+const hamburger=document.getElementById('hamburger'),navMenu=document.getElementById('navMenu'),navOverlay=document.getElementById('navOverlay');
+const toggle=()=>{hamburger.classList.toggle('active');navMenu.classList.toggle('active');navOverlay.classList.toggle('active');};
+hamburger.addEventListener('click',toggle);navOverlay.addEventListener('click',toggle);
+
+const topBar=document.getElementById('topBar');
+window.addEventListener('scroll',()=>{topBar.classList.toggle('scrolled',window.scrollY>50);});
+
+const cv=document.getElementById('heroCanvas'),ctx=cv.getContext('2d');
+let w,h,pts=[];
+function resize(){const hero=document.querySelector('.hero');w=cv.width=hero.offsetWidth;h=cv.height=hero.offsetHeight;}
+resize();window.addEventListener('resize',resize);
+class Pt{
+  constructor(){this.reset();}
+  reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.s=Math.random()*1.8+0.4;this.vx=(Math.random()-0.5)*0.25;this.vy=(Math.random()-0.5)*0.25;this.o=Math.random()*0.4+0.05;this.p=Math.random()*Math.PI*2;}
+  update(){this.x+=this.vx;this.y+=this.vy;this.p+=0.015;if(this.x<0||this.x>w||this.y<0||this.y>h)this.reset();}
+  draw(){const o=this.o*(0.6+Math.sin(this.p)*0.4);ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(74,175,225,${o})`;ctx.fill();ctx.beginPath();ctx.arc(this.x,this.y,this.s*3,0,Math.PI*2);ctx.fillStyle=`rgba(74,175,225,${o*0.12})`;ctx.fill();}
+}
+for(let i=0;i<50;i++)pts.push(new Pt());
+let mouse={x:-1e3,y:-1e3};
+document.querySelector('.hero').addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+document.querySelector('.hero').addEventListener('mouseleave',()=>{mouse.x=-1e3;mouse.y=-1e3;});
+function animLoop(){
+  ctx.clearRect(0,0,w,h);
+  pts.forEach(p=>{p.update();const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){const f=(150-d)/150*0.5;p.x-=dx*f*0.02;p.y-=dy*f*0.02;}p.draw();});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(74,175,225,${0.06*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke();}}
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+window.addEventListener('scroll',()=>{const sy=window.scrollY,hero=document.querySelector('.hero');if(sy<hero.offsetHeight){const c=document.querySelector('.hero-content');c.style.transform=`translateY(${sy*0.25}px)`;c.style.opacity=1-sy/(hero.offsetHeight*0.9);document.querySelector('.scroll-hint').style.opacity=Math.max(0,1-sy/200);}});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+function staggerGrid(sel){
+  const gObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.anim').forEach((c,i)=>{c.style.transitionDelay=(i*0.1)+'s';setTimeout(()=>c.classList.add('visible'),10);});gObs.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll(sel).forEach(el=>gObs.observe(el));
+}
+staggerGrid('.values-grid');
+staggerGrid('#perksGrid');
+staggerGrid('#moreGrid');
+
+const statsObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.stat-num').forEach(el=>{const target=+el.dataset.target,suffix=el.dataset.suffix,duration=1500;const start=performance.now();function tick(now){const prog=Math.min((now-start)/duration,1);const ease=1-Math.pow(1-prog,3);const cur=Math.round(ease*target);el.textContent=cur+(prog>=1?suffix:'');if(prog<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);});statsObs.unobserve(e.target);}});},{threshold:0.3});
+statsObs.observe(document.querySelector('.stats-inner'));
+</script>
+
+
+</body></html>
